@@ -1,0 +1,525 @@
+{
+ "JD-044": {
+  "kpis": [
+   {
+    "kpi": "Ticket promedio por mesa (average check) y su variación mensual",
+    "meta": "pendiente de confirmar",
+    "fuente": "Simphony / Reporte diario de ingresos F&B",
+    "definicion": "Venta promedio por mesa del turno y su cambio respecto al mes anterior",
+    "frecuencia": "Mensual",
+    "recomendado": false,
+    "responsable": "Capitán de Saloneros"
+   },
+   {
+    "kpi": "Porcentaje de captura de upselling y maridajes sobre ventas del turno",
+    "meta": "pendiente de confirmar",
+    "fuente": "Simphony",
+    "definicion": "Proporción de ventas provenientes de upselling y maridajes sobre la venta total del turno",
+    "frecuencia": "Semanal/Mensual",
+    "recomendado": false,
+    "responsable": "Capitán de Saloneros"
+   },
+   {
+    "kpi": "Calificación de satisfacción del huésped en A&B",
+    "meta": "pendiente de confirmar",
+    "fuente": "Encuestas y reseñas",
+    "definicion": "Puntuación de encuestas y reseñas del servicio de alimentos y bebidas",
+    "frecuencia": "Mensual",
+    "recomendado": false,
+    "responsable": "Capitán de Saloneros"
+   },
+   {
+    "kpi": "Exactitud de facturación en Simphony (% de cuentas sin error)",
+    "meta": "pendiente de confirmar",
+    "fuente": "Simphony",
+    "definicion": "Porcentaje de cuentas cerradas sin error de facturación",
+    "frecuencia": "Diario/Mensual",
+    "recomendado": false,
+    "responsable": "Capitán de Saloneros"
+   },
+   {
+    "kpi": "Tiempo promedio de servicio por mesa dentro del estándar",
+    "meta": "pendiente de confirmar",
+    "fuente": "Observación / Simphony",
+    "definicion": "Tiempo medio desde la orden hasta el servicio, comparado con el estándar establecido",
+    "frecuencia": "Semanal",
+    "recomendado": false,
+    "responsable": "Capitán de Saloneros"
+   },
+   {
+    "kpi": "Cumplimiento de auditorías de estándares de servicio del salón",
+    "meta": "pendiente de confirmar",
+    "fuente": "Auditorías internas de servicio",
+    "definicion": "Porcentaje de cumplimiento en auditorías de servicio del salón",
+    "frecuencia": "Mensual",
+    "recomendado": false,
+    "responsable": "Capitán de Saloneros"
+   },
+   {
+    "kpi": "Rotación y ocupación de mesas por turno",
+    "meta": "pendiente de confirmar",
+    "fuente": "Reservas / Simphony",
+    "definicion": "Número de rotaciones y nivel de ocupación de mesas por turno",
+    "frecuencia": "Por turno",
+    "recomendado": false,
+    "responsable": "Capitán de Saloneros"
+   },
+   {
+    "kpi": "Índice de mermas y desperdicio en el área de salón",
+    "meta": "pendiente de confirmar",
+    "fuente": "Registro de mermas del salón",
+    "definicion": "Volumen o costo de merma/desperdicio atribuible al salón",
+    "frecuencia": "Mensual",
+    "recomendado": false,
+    "responsable": "Capitán de Saloneros"
+   },
+   {
+    "kpi": "Cumplimiento del programa de capacitación del equipo de saloneros",
+    "meta": "pendiente de confirmar",
+    "fuente": "Matriz de capacitación",
+    "definicion": "Porcentaje de sesiones/temas de capacitación completados según plan",
+    "frecuencia": "Mensual",
+    "recomendado": false,
+    "responsable": "Capitán de Saloneros"
+   }
+  ],
+  "codigo": "JD-044",
+  "titulo": "Capitán de Saloneros",
+  "formato": "JD-SMART-1.0",
+  "objetivo": "Reformatear el Job Description existente del Capitán de Saloneros al estándar JD SMART sin alterar el fondo del puesto, mejorando la claridad y la medición de cada responsabilidad y estableciendo la trazabilidad con los SOPs vigentes de la organización.",
+  "sistemas": [
+   {
+    "uso": "Registro de comandas, apertura/cierre de cuentas y facturación",
+    "sistema": "Simphony (POS)",
+    "frecuencia": "Cada servicio",
+    "sop_relacionado": "FBS-0019"
+   }
+  ],
+  "autoridad": [
+   {
+    "debe_escalar": "",
+    "puede_aprobar": "Sí, dentro de su turno",
+    "tipo_decision": "Asignación de estaciones y rangos, ajuste del ritmo de servicio y resolución de incidencias operativas en el salón",
+    "debe_consultar": ""
+   },
+   {
+    "debe_escalar": "Descuentos mayores fuera de su límite",
+    "puede_aprobar": "Sí, dentro de los límites definidos por el Supervisor General de A&B (límites/montos pendientes de confirmar)",
+    "tipo_decision": "Cortesías y ajustes de cuenta menores",
+    "debe_consultar": "Supervisor General de A&B para casos límite"
+   },
+   {
+    "debe_escalar": "Escala al Supervisor General de A&B (superior directo)",
+    "puede_aprobar": "No",
+    "tipo_decision": "Descuentos mayores, reclamos graves o situaciones que excedan su ámbito",
+    "debe_consultar": ""
+   }
+  ],
+  "reporta_a": "JD-011 — Supervisor General de Alimentos y Bebidas (título tomado del texto de nivel de autoridad del JD; confirmar titular)",
+  "supervisa": [
+   "Equipo de saloneros del turno (número de posiciones pendiente de confirmar)"
+  ],
+  "departamento": "Alimentos y Bebidas",
+  "perfil_exito": "Profesional de servicio con al menos 3 años en restaurantes de lujo y experiencia liderando equipos, que combina dominio técnico del protocolo de mesa, vinos y Simphony con inglés avanzado (B2+) y carné de manipulación de alimentos vigente. Sostiene estándares de servicio impecables, eleva el ticket promedio mediante upselling y maridaje, coordina con fluidez el flujo cocina-comedor, recupera el servicio ante incidencias y promueve la sostenibilidad, todo dentro de los límites de autoridad definidos por el Supervisor General de A&B.",
+  "matriz_jd_sop": [
+   {
+    "kpi": "Exactitud de facturación en Simphony (% cuentas sin error)",
+    "rol": "Capitán de Saloneros",
+    "sop": "Uso Obligatorio de Simphony",
+    "control": "Prohibición de ventas fuera del sistema; cobros correctos",
+    "evidencia": "Comandas y cuentas en Simphony",
+    "codigo_sop": "FBS-0019",
+    "responsabilidad": "Operar Simphony: comandas, apertura/cierre de cuentas y facturación exacta (Resp. 4)"
+   },
+   {
+    "kpi": "% de voids/ajustes con soporte y aprobación correcta",
+    "rol": "Capitán de Saloneros",
+    "sop": "Control de Voids y Ajustes de Venta en POS",
+    "control": "Ajustes con soporte y aprobación dentro de límites",
+    "evidencia": "Reporte de voids/ajustes con autorización",
+    "codigo_sop": "FBS-0008",
+    "responsabilidad": "Autorizar cortesías y ajustes menores; escalar descuentos mayores (Resp. 12)"
+   },
+   {
+    "kpi": "Monto de cortesías dentro del límite autorizado",
+    "rol": "Capitán de Saloneros",
+    "sop": "Politica y Procedimiento de Cortesias, Comps y Consumos Internos",
+    "control": "Deslinde de comps vs. voids; soporte documental",
+    "evidencia": "Registro de comps/cortesías",
+    "codigo_sop": "FIN-0028",
+    "responsabilidad": "Otorgar y registrar cortesías/comps (Resp. 12)"
+   },
+   {
+    "kpi": "Satisfacción del huésped en A&B",
+    "rol": "Capitán de Saloneros",
+    "sop": "Guest Recovery",
+    "control": "Protocolo de recuperación y escalamiento",
+    "evidencia": "Bitácora de quejas y acciones",
+    "codigo_sop": "SM-0004",
+    "responsabilidad": "Gestionar y escalar quejas con recuperación del servicio (Resp. 9)"
+   },
+   {
+    "kpi": "Cumplimiento del programa de capacitación",
+    "rol": "Capitán de Saloneros",
+    "sop": "Entrenamiento en Estándares de Servicio y Experiencia del Huésped",
+    "control": "Refuerzo y auditoría de estándares de servicio",
+    "evidencia": "Registros de capacitación y auditorías",
+    "codigo_sop": "HR-0013",
+    "responsabilidad": "Asegurar estándares de servicio y capacitar al equipo (Resp. 2 y 8)"
+   },
+   {
+    "kpi": "Cumplimiento de auditorías de estándares del salón",
+    "rol": "Capitán de Saloneros",
+    "sop": "Uso y Control del Equipo del Restaurante y Bar",
+    "control": "Checklist de apertura/cierre y control de equipo",
+    "evidencia": "Checklist de salón y control de equipo",
+    "codigo_sop": "FBS-0021",
+    "responsabilidad": "Supervisar montaje, mise en place y uso del equipo del salón (Resp. 7)"
+   }
+  ],
+  "ciclo_revision": "pendiente de confirmar",
+  "resumen_puesto": "El Capitán de Saloneros lidera la operación de servicio en el salón durante su turno, garantizando una experiencia de mesa de lujo consistente con los estándares de The Costa Rica Collection. Coordina y supervisa al equipo de saloneros, asegura el flujo impecable entre cocina y comedor, y actúa como principal referente de servicio ante el huésped internacional. Es responsable de que cada servicio refleje la excelencia gastronómica, la calidez costarricense y el compromiso de sostenibilidad del grupo.",
+  "control_versiones": [
+   {
+    "fecha": "2026-07-10",
+    "cambios": "Reformateado al estándar JD SMART y conectado a SOPs",
+    "version": "V1.0",
+    "aprobado_por": "pendiente de confirmar",
+    "revisado_por": "pendiente de confirmar",
+    "preparado_por": "Reformateo JD SMART (IA) — validar",
+    "proxima_revision": "pendiente de confirmar"
+   }
+  ],
+  "resumen_ejecutivo": "El Capitán de Saloneros es el rol supervisor (nivel jerárquico 3) responsable de liderar la operación de servicio del salón durante su turno en The Costa Rica Collection. Reformateado al estándar JD SMART, el puesto conserva íntegramente sus 11 responsabilidades originales, reexpresadas con acción, frecuencia, resultado medible y evidencia, y se conecta con los SOPs vigentes del área de F&B, Cortesías/Comps y Capacitación. Los enlaces más firmes son el uso obligatorio de Simphony (FBS-0019), el control de voids y ajustes (FBS-0008), cortesías y comps (FIN-0028), guest recovery (SM-0004) y la formación en estándares de servicio (HR-0013). Varias responsabilidades operativas propias del salón (protocolo de servicio de mesa, recepción/asignación de mesas, upselling y maridaje, coordinación cocina-comedor y sostenibilidad en salón) no tienen aún un SOP dedicado en el índice y se listan como SOPs recomendados. Los límites monetarios de la autoridad para cortesías y ajustes quedan pendientes de confirmar.",
+  "sops_recomendados": [
+   {
+    "depto": "Alimentos y Bebidas",
+    "prioridad": "Alta",
+    "justificacion": "Es la responsabilidad central del puesto y no existe un SOP dedicado en el índice para la coordinación operativa del salón por turno.",
+    "sop_recomendado": "SOP de Supervisión de Turno y Asignación de Estaciones en Salón",
+    "responsabilidad_sin_sop": "Supervisión y coordinación del equipo de saloneros: asignación de estaciones/rangos y control del ritmo de servicio por turno (Resp. 1)"
+   },
+   {
+    "depto": "Alimentos y Bebidas",
+    "prioridad": "Alta",
+    "justificacion": "HR-0013 cubre la formación en estándares, pero no existe un procedimiento operativo que defina la secuencia de servicio y montaje del salón.",
+    "sop_recomendado": "SOP de Secuencia y Protocolo de Servicio de Mesa (Fine Dining)",
+    "responsabilidad_sin_sop": "Estándar de secuencia de servicio de mesa de lujo, montaje y tiempos (protocolo de servicio) (Resp. 2 y 7)"
+   },
+   {
+    "depto": "Alimentos y Bebidas",
+    "prioridad": "Media",
+    "justificacion": "No hay SOP en el índice que regule la recepción y asignación de mesas en el restaurante.",
+    "sop_recomendado": "SOP de Recepción de Huéspedes y Gestión de Mesas en Restaurante",
+    "responsabilidad_sin_sop": "Recepción, despedida y asignación de mesas a huéspedes (host/hostess) (Resp. 3)"
+   },
+   {
+    "depto": "Alimentos y Bebidas",
+    "prioridad": "Media",
+    "justificacion": "KPIs de ticket promedio y captura de upselling existen, pero no hay un SOP que estandarice la técnica de venta consultiva.",
+    "sop_recomendado": "SOP de Upselling, Sugerencia de Menú y Maridaje",
+    "responsabilidad_sin_sop": "Asesoría de menú, maridaje de vinos y upselling para incrementar el ticket promedio (Resp. 5)"
+   },
+   {
+    "depto": "Alimentos y Bebidas",
+    "prioridad": "Alta",
+    "justificacion": "El manejo de alergias es crítico para la seguridad del huésped y no hay un SOP dedicado en el índice para la coordinación salón-cocina.",
+    "sop_recomendado": "SOP de Comunicación Salón-Cocina y Manejo de Alergias y Restricciones Alimentarias",
+    "responsabilidad_sin_sop": "Coordinación en tiempo real cocina-comedor, tiempos de fuego y comunicación de alergias/restricciones (Resp. 6)"
+   },
+   {
+    "depto": "Alimentos y Bebidas",
+    "prioridad": "Media",
+    "justificacion": "El SOP de mermas disponible (KIT-0002) es de Cocina; la operación del salón requiere su propio estándar de sostenibilidad.",
+    "sop_recomendado": "SOP de Sostenibilidad en Operación de Salón/A&B",
+    "responsabilidad_sin_sop": "Prácticas de sostenibilidad en el salón (reducción de desperdicio, separación de residuos, uso responsable de agua/consumibles) (Resp. 10)"
+   },
+   {
+    "depto": "Alimentos y Bebidas",
+    "prioridad": "Alta",
+    "justificacion": "El único SOP de inocuidad del índice (KIT-0008) es del comedor de empleados; se requiere uno aplicable al servicio al huésped en salón.",
+    "sop_recomendado": "SOP de Higiene y Manipulación de Alimentos en Servicio de A&B",
+    "responsabilidad_sin_sop": "Higiene, manipulación de alimentos y seguridad ocupacional en el servicio de salón (Resp. 11)"
+   }
+  ],
+  "sops_relacionados": [
+   {
+    "rol": "Ejecutor",
+    "estado": "Conectado",
+    "relacion": "Operación del POS Simphony para comandas, apertura/cierre de cuentas y facturación exacta (Resp. 4)",
+    "evidencia": "Comandas y cuentas en Simphony",
+    "codigo_sop": "FBS-0019",
+    "frecuencia": "Cada mesa / cada transacción",
+    "nombre_sop": "Uso Obligatorio de Simphony: Comandas, Prohibición de Ventas Fuera del Sistema y Cobros Correctos"
+   },
+   {
+    "rol": "Autoriza/controla ajustes menores",
+    "estado": "Conectado",
+    "relacion": "Autorización de cortesías y ajustes de cuenta menores dentro de límites definidos (Resp. 12 y nivel de autoridad)",
+    "evidencia": "Reporte de voids/ajustes con autorización",
+    "codigo_sop": "FBS-0008",
+    "frecuencia": "Por evento",
+    "nombre_sop": "Control de Voids y Ajustes de Venta en POS"
+   },
+   {
+    "rol": "Aplica la política de cortesías/comps",
+    "estado": "Conectado",
+    "relacion": "Marco para el otorgamiento y registro de cortesías/comps y su deslinde de voids (Resp. 12)",
+    "evidencia": "Registro de comps/cortesías con soporte",
+    "codigo_sop": "FIN-0028",
+    "frecuencia": "Por evento",
+    "nombre_sop": "Politica y Procedimiento de Cortesias, Comps y Consumos Internos (Complimentary / Meals & Entertainment) y su Deslinde de Voids y Ajustes de A&B"
+   },
+   {
+    "rol": "Ejecutor / escala",
+    "estado": "Conectado",
+    "relacion": "Gestión y escalamiento de quejas e incidencias con recuperación del servicio (Resp. 9)",
+    "evidencia": "Bitácora de quejas y acciones de recuperación",
+    "codigo_sop": "SM-0004",
+    "frecuencia": "Por evento",
+    "nombre_sop": "Guest Recovery"
+   },
+   {
+    "rol": "Facilitador / aplica estándares",
+    "estado": "Conectado",
+    "relacion": "Aseguramiento de estándares de servicio de mesa y capacitación del equipo (Resp. 2 y 8)",
+    "evidencia": "Registros de capacitación y auditorías de servicio",
+    "codigo_sop": "HR-0013",
+    "frecuencia": "Continuo",
+    "nombre_sop": "Entrenamiento en Estándares de Servicio y Experiencia del Huésped"
+   },
+   {
+    "rol": "Responsable de uso y control",
+    "estado": "Conectado",
+    "relacion": "Supervisión del montaje, mise en place y uso/estado del equipo del salón (Resp. 7)",
+    "evidencia": "Checklist de apertura/cierre y control de equipo",
+    "codigo_sop": "FBS-0021",
+    "frecuencia": "Cada servicio",
+    "nombre_sop": "Uso y Control del Equipo del Restaurante y Bar"
+   },
+   {
+    "rol": "Contribuye con la data del turno",
+    "estado": "Requiere validación",
+    "relacion": "La facturación exacta y el cierre de cuentas del turno alimentan el reporte diario de ingresos F&B (Resp. 4)",
+    "evidencia": "Cuentas cerradas del turno reflejadas en el reporte diario",
+    "codigo_sop": "FBS-0010",
+    "frecuencia": "Diario",
+    "nombre_sop": "Reporte Diario de Ingresos F&B"
+   },
+   {
+    "rol": "Ejecutor cuando aplica",
+    "estado": "Requiere validación",
+    "relacion": "Cargos a habitación al cerrar cuentas en el salón (aplica cuando el huésped carga a su habitación) (Resp. 4)",
+    "evidencia": "Cargos a habitación registrados en Simphony",
+    "codigo_sop": "FBS-0020",
+    "frecuencia": "Por evento",
+    "nombre_sop": "Registro y Control de House Charges (Cargos a Habitación) en Restaurante y Bar"
+   },
+   {
+    "rol": "Apoya la inducción por puesto",
+    "estado": "Requiere validación",
+    "relacion": "Inducción y entrenamiento inicial de saloneros nuevos que el Capitán acompaña (Resp. 8)",
+    "evidencia": "Registros de inducción por puesto",
+    "codigo_sop": "HR-0011",
+    "frecuencia": "Por ingreso de personal",
+    "nombre_sop": "Programa de Inducción y Entrenamiento Inicial por Puesto"
+   },
+   {
+    "rol": "Alimenta y cumple la matriz",
+    "estado": "Requiere validación",
+    "relacion": "Seguimiento del programa de capacitación del equipo de saloneros (Resp. 8 y KPI de capacitación)",
+    "evidencia": "Matriz de capacitación actualizada",
+    "codigo_sop": "HR-0012",
+    "frecuencia": "Continuo",
+    "nombre_sop": "Matriz de Capacitación y Plan Anual de Formación"
+   },
+   {
+    "rol": "Verifica vigencia en su equipo",
+    "estado": "Requiere validación",
+    "relacion": "Vigencia del carné de manipulación de alimentos del equipo y del titular (Resp. 11 y requisitos)",
+    "evidencia": "Control de carnés/certificaciones vigentes",
+    "codigo_sop": "HR-0014",
+    "frecuencia": "Periódico",
+    "nombre_sop": "Certificaciones Obligatorias y su Seguimiento"
+   },
+   {
+    "rol": "Referencia / colabora",
+    "estado": "Requiere validación",
+    "relacion": "Prácticas de reducción de desperdicio; el SOP es de Cocina y sirve de referencia para el salón (Resp. 10)",
+    "evidencia": "Registro de mermas del salón",
+    "codigo_sop": "KIT-0002",
+    "frecuencia": "Cada turno",
+    "nombre_sop": "Control de Mermas y Desperdicios de Cocina"
+   }
+  ],
+  "horario_condiciones": "Disponibilidad para trabajar turnos rotativos, fines de semana y feriados.",
+  "pendiente_confirmar": [
+   "Identidad/titular del puesto superior JD-011 (referido en el JD como 'Supervisor General de Alimentos y Bebidas') — confirmar título y nombre exactos.",
+   "Límites monetarios y alcance específico de la autoridad para autorizar cortesías y ajustes de cuenta menores (montos no especificados en el JD).",
+   "Número y detalle de posiciones de saloneros que supervisa por turno.",
+   "Metas cuantitativas de todos los KPIs (el JD enuncia los indicadores pero no fija metas).",
+   "Validación de la conexión con FBS-0010, FBS-0020, HR-0011, HR-0012, HR-0014 y KIT-0002 (marcadas 'Requiere validación').",
+   "Confirmar si aplica la creación de los SOPs recomendados (supervisión de turno, protocolo de servicio de mesa, recepción/gestión de mesas, upselling/maridaje, coordinación salón-cocina y manejo de alergias, sostenibilidad en salón, higiene y manipulación en servicio de A&B).",
+   "Empresa/propiedad específica de aplicación: el JD cita 'The Costa Rica Collection'; confirmar la propiedad concreta (varios SOPs del índice refieren a Corcovado Wilderness Lodge).",
+   "Revisor, aprobador, próxima fecha de revisión y ciclo de revisión del documento."
+  ],
+  "relaciones_externas": [
+   "Huéspedes internacionales (atención directa en salón)"
+  ],
+  "relaciones_internas": [
+   {
+    "motivo": "Reporte, escalamiento de decisiones y definición de límites de autoridad",
+    "frecuencia": "Diaria",
+    "area_puesto": "Supervisor General de Alimentos y Bebidas (superior directo, JD-011)"
+   },
+   {
+    "motivo": "Coordinación del despacho de platillos, tiempos de fuego y comunicación de alergias/restricciones",
+    "frecuencia": "Cada servicio",
+    "area_puesto": "Cocina"
+   },
+   {
+    "motivo": "Supervisión, asignación de estaciones y capacitación",
+    "frecuencia": "Cada turno",
+    "area_puesto": "Equipo de saloneros"
+   },
+   {
+    "motivo": "Cargos a habitación (house charges) y coordinación de la experiencia del huésped",
+    "frecuencia": "Según necesidad",
+    "area_puesto": "Recepción / Guest Experience"
+   }
+  ],
+  "competencias_tecnicas": [
+   "Protocolo de servicio de mesa de lujo (secuencia, montaje, tiempos)",
+   "Conocimiento de vinos y maridaje",
+   "Manejo del POS Simphony (comandas, apertura/cierre de cuentas, facturación)",
+   "Técnicas de upselling y venta consultiva",
+   "Normas de higiene y manipulación de alimentos (legislación costarricense)",
+   "Inglés conversacional avanzado (mínimo B2)"
+  ],
+  "experiencia_formacion": "Al menos 3 años de experiencia en servicio de restaurante de lujo o alta gama, incluyendo un rol de liderazgo o supervisión de equipo. Dominio del protocolo de servicio de mesa, conocimiento de vinos y maridaje, y manejo del POS Simphony. Nivel de inglés conversacional avanzado (mínimo B2) para la atención de huéspedes internacionales. Indispensable contar con carné vigente de manipulación de alimentos.",
+  "responsabilidades_smart": [
+   {
+    "n": 1,
+    "kpi": "Cobertura de estaciones al 100% al inicio del turno; rotación y ocupación de mesas dentro del estándar",
+    "rol_sop": "Supervisa la operación del salón; sin SOP dedicado en el índice (ver SOP recomendado)",
+    "evidencia": "Plan de asignación de estaciones/rangos del turno; bitácora de turno",
+    "frecuencia": "Cada turno",
+    "responsabilidad": "Supervisar y coordinar al equipo de saloneros durante todo el turno, asignando estaciones y rangos según el volumen y las reservas, de modo que cada estación quede cubierta al inicio del servicio y se mantenga el ritmo acordado.",
+    "sop_relacionado": ""
+   },
+   {
+    "n": 2,
+    "kpi": "Cumplimiento de auditorías de estándares de servicio del salón; tiempo promedio de servicio por mesa dentro del estándar",
+    "rol_sop": "Aplica y refuerza los estándares de servicio y experiencia del huésped",
+    "evidencia": "Checklist/auditoría de estándares de servicio del turno",
+    "frecuencia": "Cada servicio / cada mesa",
+    "responsabilidad": "Garantizar el cumplimiento de los estándares de servicio de mesa de lujo (secuencia de servicio, montaje, tiempos y protocolo) en cada mesa asignada durante el turno.",
+    "sop_relacionado": "HR-0013"
+   },
+   {
+    "n": 3,
+    "kpi": "Calificación de satisfacción del huésped en A&B (encuestas y reseñas)",
+    "rol_sop": "Recepción y atención en salón; sin SOP dedicado en el índice (ver SOP recomendado)",
+    "evidencia": "Registro de reservas/asignación de mesas; encuestas de satisfacción",
+    "frecuencia": "Cada servicio",
+    "responsabilidad": "Recibir y despedir a los huéspedes, gestionar la asignación de mesas y anticiparse a sus necesidades para asegurar una experiencia memorable en cada visita.",
+    "sop_relacionado": ""
+   },
+   {
+    "n": 4,
+    "kpi": "Exactitud de facturación en Simphony (porcentaje de cuentas sin error)",
+    "rol_sop": "Ejecutor: registra ventas exclusivamente en Simphony con cobros correctos",
+    "evidencia": "Comandas y cuentas en Simphony; reporte diario de ingresos F&B",
+    "frecuencia": "Cada mesa / cada transacción",
+    "responsabilidad": "Operar el sistema POS Simphony para el registro de comandas, apertura y cierre de cuentas, y verificar la exactitud de la facturación de cada mesa antes del cobro.",
+    "sop_relacionado": "FBS-0019"
+   },
+   {
+    "n": 5,
+    "kpi": "Ticket promedio por mesa y su variación mensual; porcentaje de captura de upselling y maridajes sobre ventas del turno",
+    "rol_sop": "Venta consultiva en salón; sin SOP dedicado en el índice (ver SOP recomendado)",
+    "evidencia": "Reporte de ticket promedio y upselling extraído de Simphony",
+    "frecuencia": "Cada servicio",
+    "responsabilidad": "Asesorar a los huéspedes sobre el menú, sugerir maridajes de vinos y aplicar técnicas de upselling para incrementar el ticket promedio del turno.",
+    "sop_relacionado": ""
+   },
+   {
+    "n": 6,
+    "kpi": "Tiempo promedio de servicio por mesa dentro del estándar establecido; cero incidentes por alergias no comunicadas",
+    "rol_sop": "Coordinación cocina-comedor y manejo de alergias; sin SOP dedicado en el índice (ver SOP recomendado)",
+    "evidencia": "Comandas con notas de alergias/restricciones; bitácora de incidencias del turno",
+    "frecuencia": "Cada servicio",
+    "responsabilidad": "Coordinar en tiempo real con la cocina el despacho de platillos, respetando los tiempos de fuego y comunicando alergias, restricciones y peticiones especiales de cada mesa.",
+    "sop_relacionado": ""
+   },
+   {
+    "n": 7,
+    "kpi": "Cumplimiento de auditorías de estándares de servicio del salón (apartado montaje/limpieza)",
+    "rol_sop": "Responsable del uso y control del equipo del restaurante y bar en el salón",
+    "evidencia": "Checklist de apertura/cierre de salón; control de equipo del restaurante",
+    "frecuencia": "Cada servicio",
+    "responsabilidad": "Supervisar el montaje y la limpieza del salón, la mise en place y la presentación del personal antes, durante y después de cada servicio, verificando el uso y estado correcto del equipo del restaurante.",
+    "sop_relacionado": "FBS-0021"
+   },
+   {
+    "n": 8,
+    "kpi": "Cumplimiento del programa de capacitación del equipo de saloneros",
+    "rol_sop": "Facilita el entrenamiento en estándares de servicio y experiencia del huésped",
+    "evidencia": "Registros de capacitación y seguimiento de desempeño",
+    "frecuencia": "Semanal / continuo",
+    "responsabilidad": "Capacitar y dar seguimiento al desempeño de los saloneros, reforzando el protocolo de servicio, el conocimiento del menú y la atención al detalle, conforme al programa de formación del área.",
+    "sop_relacionado": "HR-0013"
+   },
+   {
+    "n": 9,
+    "kpi": "Calificación de satisfacción del huésped en A&B; casos de recuperación de servicio resueltos",
+    "rol_sop": "Aplica el protocolo de Guest Recovery y escala según corresponda",
+    "evidencia": "Bitácora de quejas/incidencias y acciones de recuperación",
+    "frecuencia": "Por evento",
+    "responsabilidad": "Gestionar y escalar de forma proactiva las quejas o incidencias de los huéspedes, buscando la recuperación del servicio y la satisfacción total dentro del turno.",
+    "sop_relacionado": "SM-0004"
+   },
+   {
+    "n": 10,
+    "kpi": "Índice de mermas y desperdicio en el área de salón",
+    "rol_sop": "Sostenibilidad en salón; el SOP de mermas del índice es de Cocina (ver SOP recomendado)",
+    "evidencia": "Registro de mermas/desperdicio del salón; control de separación de residuos",
+    "frecuencia": "Cada turno",
+    "responsabilidad": "Promover las prácticas de sostenibilidad del grupo (reducción de desperdicio, separación de residuos, uso responsable de agua y consumibles) en la operación del salón durante cada turno.",
+    "sop_relacionado": ""
+   },
+   {
+    "n": 11,
+    "kpi": "Cero hallazgos críticos en inspecciones de higiene/manipulación",
+    "rol_sop": "Higiene y manipulación de alimentos en servicio; sin SOP dedicado en el índice (ver SOP recomendado)",
+    "evidencia": "Checklist de higiene y manipulación; carné de manipulación de alimentos del personal",
+    "frecuencia": "Cada turno",
+    "responsabilidad": "Verificar el cumplimiento de las normas de higiene, manipulación de alimentos y seguridad ocupacional conforme a la legislación costarricense en toda la operación del salón.",
+    "sop_relacionado": ""
+   },
+   {
+    "n": 12,
+    "kpi": "Porcentaje de voids/ajustes con soporte y aprobación correcta; monto de cortesías dentro del límite",
+    "rol_sop": "Autoriza ajustes menores y controla voids dentro de los límites definidos",
+    "evidencia": "Reporte de voids/ajustes en Simphony con autorización; registro de comps/cortesías",
+    "frecuencia": "Por evento",
+    "responsabilidad": "Autorizar cortesías y ajustes de cuenta menores dentro de los límites definidos por el Supervisor General de A&B, documentando cada ajuste y escalando descuentos mayores o reclamos graves.",
+    "sop_relacionado": "FBS-0008"
+   }
+  ],
+  "competencias_conductuales": [
+   "Liderazgo y coordinación de equipo",
+   "Orientación al servicio y atención al detalle",
+   "Comunicación efectiva bajo presión",
+   "Resolución de conflictos y recuperación del servicio",
+   "Compromiso con la sostenibilidad",
+   "Calidez y hospitalidad costarricense"
+  ],
+  "cumplimiento_confidencialidad": [
+   "Cumplimiento de las normas de higiene y manipulación de alimentos conforme a la legislación costarricense",
+   "Cumplimiento de las normas de seguridad ocupacional",
+   "Uso correcto de Simphony y prohibición de ventas fuera del sistema (FBS-0019)",
+   "Manejo de cortesías y ajustes con soporte y dentro de los límites autorizados (FBS-0008 / FIN-0028)"
+  ]
+ }
+}

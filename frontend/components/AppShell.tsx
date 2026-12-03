@@ -16,6 +16,12 @@ const NAV: { href: string; label: string; exact?: boolean; roles?: string[] }[] 
     roles: ["super_admin", "editor_corporativo"],
   },
   {
+    // Acceso rápido a la tanda de descriptores de Corcovado en trabajo.
+    href: "/jd-corcovado",
+    label: "JDs de Corcovado",
+    roles: ["super_admin", "editor_corporativo"],
+  },
+  {
     href: "/intake",
     label: "Laboratorio de intake",
     roles: ["super_admin", "editor_corporativo"],
