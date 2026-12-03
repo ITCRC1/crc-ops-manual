@@ -64,7 +64,7 @@ def construir_bloques_sop(sop: dict, meta: dict) -> list[tuple]:
                     sec(titulo); B.append(("vinetas", pasos))
             elif _txt(sop.get(clave)):
                 sec(titulo); B.append(("parrafo", _txt(sop[clave])))
-        B.append(("firmas", ["Preparado por", "Revisado por", "Aprobado por"]))
+        B.append(("firmas", ["Preparado por", "Revisado por", "Aprobado por", "Contraloría"]))
         return B
 
     if _txt(s.get("resumen_ejecutivo")):
@@ -144,7 +144,7 @@ def construir_bloques_sop(sop: dict, meta: dict) -> list[tuple]:
                   [[_txt(v.get("version")), _txt(v.get("fecha")), _txt(v.get("preparado_por")), _txt(v.get("revisado_por")),
                     _txt(v.get("aprobado_por")), _txt(v.get("cambios"))] for v in _filas(s["control_versiones"])],
                   [1.1, 1.5, 1.9, 1.9, 1.9, 4.6]))
-    B.append(("firmas", ["Preparado por", "Revisado por", "Aprobado por"]))
+    B.append(("firmas", ["Preparado por", "Revisado por", "Aprobado por", "Contraloría"]))
     return B
 
 
