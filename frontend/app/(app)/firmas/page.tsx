@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { EstadoBadge } from "@/components/EstadoBadge";
+import { ROLES_SOP } from "@/components/LineaAprobacion";
 import { useToast } from "@/components/toast";
 import {
   Button,
@@ -47,6 +48,15 @@ export default function FirmasPage() {
   });
 
   const pend = usePendientesFirma();
+  const pendJd = useQuery({
+    queryKey: ["pendientes-firma", "descriptores"],
+    queryFn: () =>
+      api<{ id: string; codigo: string; titulo: string; version_actual: number; rol_firma: string | null }[]>(
+        "/api/descriptores/pendientes-firma",
+      ),
+  });
+  const [clave, setClave] = useState("");
+  const [rolFirma, setRolFirma] = useState("");
 
   const [sel, setSel] = useState<Set<string>>(new Set());
   const [designando, setDesignando] = useState(false);
@@ -104,7 +114,7 @@ export default function FirmasPage() {
       (id) =>
         api(`/api/sops/${id}/firmantes`, {
           method: "POST",
-          body: { usuario_id: firmante, orden, obligatorio },
+          body: { usuario_id: firmante, orden, obligatorio, rol_firma: rolFirma.trim() || null },
         }),
       "Designar firmante",
     );
@@ -112,11 +122,19 @@ export default function FirmasPage() {
     setFirmante("");
   }
 
-  async function firmar(id: string) {
+  // Firma electrónica: exige volver a escribir la contraseña de Ops.
+  async function firmar(base: string) {
+    if (!clave) {
+      notify("Escribí tu contraseña para firmar.", "error");
+      return;
+    }
     setOcupada(true);
     try {
-      await api(`/api/sops/${id}/firmar`, { method: "POST", body: { metodo: "clave" } });
-      notify("Firma registrada.");
+      const r = await api<{ documento_controlado?: boolean }>(`${base}/firmar`, {
+        method: "POST",
+        body: { metodo: "clave", password: clave },
+      });
+      notify(r?.documento_controlado ? "Firmado. Se emitió el documento controlado." : "Firma registrada.");
       invalidar();
     } catch (e) {
       notify(e instanceof ApiError ? e.detail : "No se pudo firmar.", "error");
@@ -126,6 +144,8 @@ export default function FirmasPage() {
   }
 
   const cola = pend.data ?? [];
+  const colaJd = pendJd.data ?? [];
+  const total = cola.length + colaJd.length;
 
   return (
     <div>
@@ -137,13 +157,28 @@ export default function FirmasPage() {
       {/* Pendientes de mi firma */}
       <Card className="mb-6 p-5">
         <h3 className="mb-3 text-sm font-semibold text-petrol-oscuro">
-          Pendientes de mi firma ({cola.length})
+          Pendientes de mi firma ({total})
         </h3>
-        {pend.isLoading ? (
+        {pend.isLoading || pendJd.isLoading ? (
           <CargandoBloque />
-        ) : cola.length === 0 ? (
-          <p className="text-sm text-carbon-suave">No tenés SOPs esperando tu firma.</p>
+        ) : total === 0 ? (
+          <p className="text-sm text-carbon-suave">No tenés SOPs ni descriptores esperando tu firma.</p>
         ) : (
+          <>
+          <div className="mb-3 flex flex-wrap items-center gap-2">
+            <Input
+              type="password"
+              autoComplete="current-password"
+              value={clave}
+              onChange={(e) => setClave(e.target.value)}
+              placeholder="Tu contraseña de Ops"
+              aria-label="Contraseña para firmar"
+              className="w-64"
+            />
+            <span className="text-xs text-carbon-suave">
+              La firma electrónica pide tu contraseña. Una vez firmado, el documento no se puede cambiar.
+            </span>
+          </div>
           <ul className="space-y-2">
             {cola.map((s) => (
               <li
@@ -154,12 +189,32 @@ export default function FirmasPage() {
                 <Link href={`/biblioteca/${s.id}`} className="flex-1 text-sm text-carbon hover:underline">
                   {s.nombre}
                 </Link>
-                <Button onClick={() => firmar(s.id)} disabled={ocupada}>
+                <span className="text-xs text-carbon-suave">SOP</span>
+                <Button onClick={() => firmar(`/api/sops/${s.id}`)} disabled={ocupada}>
+                  Firmar
+                </Button>
+              </li>
+            ))}
+            {colaJd.map((d) => (
+              <li
+                key={d.id}
+                className="flex flex-wrap items-center gap-2 rounded-md border border-linea px-3 py-2"
+              >
+                <span className="font-mono text-xs text-carbon-suave">{d.codigo}</span>
+                <Link href={`/descriptores/${d.id}`} className="flex-1 text-sm text-carbon hover:underline">
+                  {d.titulo}
+                </Link>
+                <span className="text-xs text-carbon-suave">
+                  Descriptor v{d.version_actual}
+                  {d.rol_firma ? ` · ${d.rol_firma}` : ""}
+                </span>
+                <Button onClick={() => firmar(`/api/descriptores/${d.id}`)} disabled={ocupada}>
                   Firmar
                 </Button>
               </li>
             ))}
           </ul>
+          </>
         )}
       </Card>
 
@@ -226,6 +281,19 @@ export default function FirmasPage() {
             <div className="w-64">
               <UserSelect value={firmante} onChange={setFirmante} elegiblesFirmante placeholder="Firmante elegible…" />
             </div>
+            <Input
+              list="roles-sop-lote"
+              value={rolFirma}
+              onChange={(e) => setRolFirma(e.target.value)}
+              placeholder="Rol (ej.: Revisado por)"
+              aria-label="Rol de la firma"
+              className="w-48"
+            />
+            <datalist id="roles-sop-lote">
+              {ROLES_SOP.map((r) => (
+                <option key={r} value={r} />
+              ))}
+            </datalist>
             <label className="flex items-center gap-1 text-xs text-carbon-suave">
               Orden
               <Input

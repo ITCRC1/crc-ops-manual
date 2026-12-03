@@ -304,6 +304,8 @@ export interface FirmanteOut {
   orden: number;
   obligatorio: boolean;
   firmado: boolean;
+  rol_firma: string | null;
+  fecha_firma: string | null;
 }
 
 export interface RolAsignar {

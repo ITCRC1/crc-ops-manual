@@ -10,6 +10,7 @@ class FirmanteCrear(BaseModel):
     usuario_id: uuid.UUID
     orden: int = 1
     obligatorio: bool = True
+    rol_firma: str | None = None  # p. ej. "Revisado por", "Contraloría"
 
 
 class FirmanteOut(BaseModel):
@@ -18,6 +19,8 @@ class FirmanteOut(BaseModel):
     orden: int
     obligatorio: bool
     firmado: bool
+    rol_firma: str | None = None
+    fecha_firma: datetime | None = None
 
 
 class ColaboradorCrear(BaseModel):
@@ -53,6 +56,7 @@ class ColaboradoresLoteResultado(BaseModel):
 
 class FirmarRequest(BaseModel):
     metodo: str = "clave"
+    password: str | None = None  # obligatoria: se vuelve a pedir al firmar
 
 
 class RechazarRequest(BaseModel):

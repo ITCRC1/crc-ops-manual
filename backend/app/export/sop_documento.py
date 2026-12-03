@@ -8,7 +8,9 @@ firma, con hash). Si el SOP no está firmado, lleva un aviso de BORRADOR.
 
 from datetime import datetime
 
-from app.export.descriptor_documento import ESTADOS, ORG, SUB, _lista, _txt, render_docx, render_pdf
+from app.export.descriptor_documento import ESTADOS, ORG, SUB, _lista, _txt, aviso_estado, render_docx, render_pdf
+
+ROLES_SOP = ["Preparado por", "Revisado por", "Aprobado por", "Contraloría"]
 
 CAMPOS_9 = [
     ("Propósito", "proposito"), ("Evaluación de riesgos", "evaluacion_riesgos"),
@@ -52,9 +54,7 @@ def construir_bloques_sop(sop: dict, meta: dict) -> list[tuple]:
               ("Versión", _txt((s.get("control_versiones") or [{}])[-1].get("version")) or f"v{meta.get('version', 1)}"),
               ("Fecha de emisión", datetime.now().strftime("%d/%m/%Y"))]
     B.append(("ficha", ficha))
-    if meta.get("estado") != "firmado":
-        B.append(("aviso", "BORRADOR PARA REVISIÓN — Este documento no está firmado ni es un documento "
-                           "controlado. La versión oficial vive en la plataforma: " + meta.get("url", "")))
+    B.append(("aviso", aviso_estado(meta)))
 
     if not s:  # sin capa SMART: los 9 campos base
         for titulo, clave in CAMPOS_9:
@@ -64,7 +64,7 @@ def construir_bloques_sop(sop: dict, meta: dict) -> list[tuple]:
                     sec(titulo); B.append(("vinetas", pasos))
             elif _txt(sop.get(clave)):
                 sec(titulo); B.append(("parrafo", _txt(sop[clave])))
-        B.append(("firmas", ["Preparado por", "Revisado por", "Aprobado por", "Contraloría"]))
+        B.append(("firmas", meta.get("firmas") or ROLES_SOP))
         return B
 
     if _txt(s.get("resumen_ejecutivo")):
@@ -144,7 +144,7 @@ def construir_bloques_sop(sop: dict, meta: dict) -> list[tuple]:
                   [[_txt(v.get("version")), _txt(v.get("fecha")), _txt(v.get("preparado_por")), _txt(v.get("revisado_por")),
                     _txt(v.get("aprobado_por")), _txt(v.get("cambios"))] for v in _filas(s["control_versiones"])],
                   [1.1, 1.5, 1.9, 1.9, 1.9, 4.6]))
-    B.append(("firmas", ["Preparado por", "Revisado por", "Aprobado por", "Contraloría"]))
+    B.append(("firmas", meta.get("firmas") or ROLES_SOP))
     return B
 
 

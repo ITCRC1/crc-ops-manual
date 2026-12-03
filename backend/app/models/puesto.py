@@ -1,8 +1,9 @@
 """Descriptores de Puesto (Job Descriptions) — tablas propias por la jerarquía (A4, §5)."""
 
 import uuid
+from datetime import datetime
 
-from sqlalchemy import ForeignKey, Integer, String, Text
+from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, LargeBinary, String, Text
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -59,3 +60,52 @@ class DescriptorPuestoVersion(Base, PKMixin, TimestampMixin):
     nota_cambio: Mapped[str | None] = mapped_column(Text, nullable=True)
     estado_en_version: Mapped[str | None] = mapped_column(String(30), nullable=True)
     creado_por: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), nullable=True)
+
+
+class FirmanteDescriptor(Base, PKMixin, TimestampMixin):
+    """Firmante designado en la línea de aprobación del descriptor (mismo modelo que los SOPs)."""
+
+    __tablename__ = "firmantes_descriptor"
+
+    descriptor_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("descriptor_puesto_master.id"), nullable=False, index=True
+    )
+    usuario_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("usuarios.id"), nullable=False, index=True
+    )
+    orden: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
+    obligatorio: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    rol_firma: Mapped[str | None] = mapped_column(String(120), nullable=True)
+
+
+class FirmaDescriptor(Base, PKMixin, TimestampMixin):
+    """Registro inmutable de una firma electrónica sobre una versión del descriptor."""
+
+    __tablename__ = "firmas_descriptor"
+
+    descriptor_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("descriptor_puesto_master.id"), nullable=False, index=True
+    )
+    version: Mapped[int] = mapped_column(Integer, nullable=False)
+    usuario_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("usuarios.id"), nullable=False, index=True
+    )
+    fecha_hora: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    metodo: Mapped[str | None] = mapped_column(String(50), nullable=True)
+    ip: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    hash_pdf: Mapped[str | None] = mapped_column(String(128), nullable=True)
+
+
+class DocumentoControladoDescriptor(Base, PKMixin, TimestampMixin):
+    """PDF firmado de una versión del descriptor, inmutable, con su hash SHA-256."""
+
+    __tablename__ = "documento_controlado_descriptor"
+
+    descriptor_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("descriptor_puesto_master.id"), nullable=False, index=True
+    )
+    version: Mapped[int] = mapped_column(Integer, nullable=False)
+    pdf_contenido: Mapped[bytes] = mapped_column(LargeBinary, nullable=False)
+    hash_pdf: Mapped[str] = mapped_column(String(128), nullable=False)
+    fecha_firma: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    es_vigente: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)

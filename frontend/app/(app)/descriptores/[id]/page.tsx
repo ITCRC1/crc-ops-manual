@@ -8,6 +8,7 @@ import { DescriptorForm } from "@/components/DescriptorForm";
 import { DescriptorSmartForm } from "@/components/DescriptorSmartForm";
 import { DescriptorSmartView } from "@/components/DescriptorSmartView";
 import { EstadoBadge } from "@/components/EstadoBadge";
+import { LineaAprobacion, ROLES_DESCRIPTOR } from "@/components/LineaAprobacion";
 import { Button, Campo, Card, CargandoBloque, Chip, EstadoError, Vacio } from "@/components/ui";
 import { useToast } from "@/components/toast";
 import { ApiError, apiDownload, guardarBlob } from "@/lib/api";
@@ -139,7 +140,8 @@ export default function DescriptorDetallePage() {
             </p>
           )}
 
-          <Card className="p-6">
+          <div className="grid gap-6 lg:grid-cols-[1fr_20rem]">
+          <Card className="min-w-0 p-6">
             {editando ? (
               <DescriptorForm
                 descriptor={d}
@@ -194,6 +196,19 @@ export default function DescriptorDetallePage() {
               </>
             )}
           </Card>
+          <aside>
+            <Card className="p-4 lg:sticky lg:top-4">
+              <LineaAprobacion
+                base={`/api/descriptores/${d.id}`}
+                estado={d.estado}
+                version={d.version_actual}
+                puedeGestionar={puedeGestionar}
+                roles={ROLES_DESCRIPTOR}
+                conAcciones
+              />
+            </Card>
+          </aside>
+          </div>
         </>
       )}
     </div>

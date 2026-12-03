@@ -394,7 +394,8 @@ export function useInvitarColaboradoresLote() {
 export function useFirmar(id: string) {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (body: { metodo: string }) => api(`/api/sops/${id}/firmar`, { method: "POST", body }),
+    mutationFn: (body: { metodo: string; password: string }) =>
+      api(`/api/sops/${id}/firmar`, { method: "POST", body }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["sop", id] });
       qc.invalidateQueries({ queryKey: ["firmantes", id] });

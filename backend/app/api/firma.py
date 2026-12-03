@@ -1,6 +1,7 @@
 """Colaboración, firma electrónica, máquina de estados y documento controlado
 (§6, §7.3-7.7, §11, B1/B4/B5/B6)."""
 
+import hashlib
 import uuid
 from datetime import UTC, datetime
 
@@ -13,7 +14,6 @@ from app.core.config import get_settings
 from app.core.db import get_db
 from app.core.rate_limit import limite_firma
 from app.firma.almacenamiento import guardar_pdf, leer_pdf
-from app.firma.pdf import generar_pdf_controlado
 from app.models.base import EstadoDocumento, RolUsuario
 from app.models.catalogos import Area
 from app.models.config import Configuracion
@@ -39,6 +39,8 @@ from app.schemas.firma import (
     RechazarRequest,
 )
 from app.services.auditoria import auditar, bitacora
+from app.services.fechas import fecha_cr
+from app.services.linea_aprobacion import filas_firmas, verificar_clave
 from app.services.estados import puede_transicionar
 
 router = APIRouter(prefix="/api/sops", tags=["firma"])
@@ -160,7 +162,7 @@ async def designar_firmante(
     db: AsyncSession = Depends(get_db), actual: UsuarioActual = Depends(editor),
 ):
     sop = await _get_sop(db, sop_id)
-    if sop.estado not in {EstadoDocumento.borrador, EstadoDocumento.en_revision}:
+    if sop.estado not in {EstadoDocumento.borrador, EstadoDocumento.en_revision, EstadoDocumento.rechazado}:
         raise HTTPException(status_code=409, detail="Los firmantes se designan antes de enviar a firma.")
     usuario = (
         await db.execute(select(Usuario).where(Usuario.id == datos.usuario_id))
@@ -176,14 +178,34 @@ async def designar_firmante(
         )
     f = FirmanteSop(
         sop_master_id=sop_id, usuario_id=datos.usuario_id,
-        orden=datos.orden, obligatorio=datos.obligatorio,
+        orden=datos.orden, obligatorio=datos.obligatorio, rol_firma=(datos.rol_firma or "").strip() or None,
     )
     db.add(f)
     await db.commit()
     await db.refresh(f)
     return FirmanteOut(
-        id=f.id, usuario_id=f.usuario_id, orden=f.orden, obligatorio=f.obligatorio, firmado=False
+        id=f.id, usuario_id=f.usuario_id, orden=f.orden, obligatorio=f.obligatorio, firmado=False,
+        rol_firma=f.rol_firma,
     )
+
+
+@router.delete("/{sop_id}/firmantes/{firmante_id}", status_code=204)
+async def quitar_firmante(
+    sop_id: uuid.UUID, firmante_id: uuid.UUID, request: Request,
+    db: AsyncSession = Depends(get_db), actual: UsuarioActual = Depends(editor),
+):
+    """Quita a alguien de la línea de aprobación, solo antes de enviar a firma."""
+    sop = await _get_sop(db, sop_id)
+    if sop.estado not in {EstadoDocumento.borrador, EstadoDocumento.en_revision, EstadoDocumento.rechazado}:
+        raise HTTPException(status_code=409, detail="La línea de aprobación no se cambia mientras se firma.")
+    f = (await db.execute(
+        select(FirmanteSop).where(FirmanteSop.id == firmante_id, FirmanteSop.sop_master_id == sop_id)
+    )).scalar_one_or_none()
+    if not f:
+        raise HTTPException(status_code=404, detail="Firmante no encontrado")
+    await db.delete(f)
+    auditar(db, actual.id, "sop_master", sop.id, "quitar_firmante", {"usuario_id": str(f.usuario_id)}, request.client.host)
+    await db.commit()
 
 
 @router.get("/{sop_id}/firmantes", response_model=list[FirmanteOut])
@@ -198,7 +220,7 @@ async def listar_firmantes(
     )
     sop = await _get_sop(db, sop_id)
     firmados = {
-        r.usuario_id
+        r.usuario_id: r.fecha_hora
         for r in (await db.execute(
             select(FirmaElectronica).where(
                 FirmaElectronica.sop_master_id == sop_id,
@@ -208,7 +230,8 @@ async def listar_firmantes(
     }
     return [
         FirmanteOut(id=f.id, usuario_id=f.usuario_id, orden=f.orden,
-                    obligatorio=f.obligatorio, firmado=f.usuario_id in firmados)
+                    obligatorio=f.obligatorio, firmado=f.usuario_id in firmados,
+                    rol_firma=f.rol_firma, fecha_firma=firmados.get(f.usuario_id))
         for f in firmantes
     ]
 
@@ -365,6 +388,7 @@ async def firmar(
     yo = next((f for f in firmantes if f.usuario_id == actual.id), None)
     if not yo:
         raise HTTPException(status_code=403, detail="No sos firmante designado de este documento.")
+    verificar_clave(actual.usuario, datos.password)
 
     firmas = list(
         (await db.execute(
@@ -404,47 +428,41 @@ async def firmar(
 
     resultado = {"firmado": True, "documento_controlado": False}
     if completo:
-        await _emitir_documento_controlado(db, sop, firmantes, firmas_ahora)
+        await _emitir_documento_controlado(db, sop, firmantes, firmas_ahora, actual)
         resultado["documento_controlado"] = True
     auditar(db, actual.id, "sop_master", sop.id, "firma", {"metodo": datos.metodo}, request.client.host)
     await db.commit()
     return resultado
 
 
-async def _emitir_documento_controlado(db, sop, firmantes, firmas):
-    """Genera el PDF firmado, su hash, lo archiva y pasa el SOP a 'firmado' (A5)."""
-    area = (await db.execute(select(Area).where(Area.id == sop.area_id))).scalar_one()
-    usuarios = {
-        u.id: u for u in (await db.execute(
-            select(Usuario).where(Usuario.id.in_([f.usuario_id for f in firmas]))
-        )).scalars()
-    }
-    firmas_pdf = [
-        {
-            "firmante": usuarios[f.usuario_id].nombre if f.usuario_id in usuarios else str(f.usuario_id),
-            "fecha_hora": f.fecha_hora.strftime("%Y-%m-%d %H:%M"),
-            "metodo": f.metodo or "", "ip": f.ip or "",
-        }
-        for f in firmas
-    ]
-    sop_dict = {
-        "codigo": sop.codigo, "nombre": sop.nombre, "area": area.codigo, "tipo": sop.tipo.value,
-        "version": sop.version_actual, "proposito": sop.proposito,
-        "evaluacion_riesgos": sop.evaluacion_riesgos, "controles_existentes": sop.controles_existentes,
-        "procedimiento": sop.procedimiento, "responsables": sop.responsables,
-        "evidencia": sop.evidencia,
-        "frecuencia_revision": sop.frecuencia_revision.value if sop.frecuencia_revision else None,
-    }
-    pdf, hash_pdf = generar_pdf_controlado(sop_dict, firmas_pdf)
+async def _emitir_documento_controlado(db, sop, firmantes, firmas, actual):
+    """Genera el PDF firmado (mismo formato que la descarga, con la tabla de firmas
+    electrónicas), su hash, lo guarda en la base y pasa el SOP a 'firmado' (A5)."""
+    from app.api.sops import _documento_sop
+    from app.export.sop_documento import generar_pdf_sop
+
+    ahora = datetime.now(UTC)
+    datos_doc, meta = await _documento_sop(db, sop.id, actual)
+    meta.update(estado="firmado", fecha_firma=fecha_cr(ahora), firmas=await filas_firmas(db, firmantes, firmas))
+    pdf = generar_pdf_sop(datos_doc, meta)
+    hash_pdf = hashlib.sha256(pdf).hexdigest()
     clave = f"{sop.codigo}_v{sop.version_actual}.pdf"
-    guardar_pdf(clave, pdf)
+    try:
+        guardar_pdf(clave, pdf)  # copia en disco (no persistente en Railway); la fuente es la base
+    except OSError:
+        pass
 
     for f in firmas:
         f.hash_pdf = hash_pdf
     sop.estado = EstadoDocumento.firmado
-    sop.firmado_en = datetime.now(UTC)
+    sop.firmado_en = ahora
+    await db.execute(
+        update(DocumentoControlado)
+        .where(DocumentoControlado.sop_master_id == sop.id, DocumentoControlado.es_vigente.is_(True))
+        .values(es_vigente=False)
+    )
     doc = DocumentoControlado(
-        sop_master_id=sop.id, version=sop.version_actual, pdf_storage_key=clave,
+        sop_master_id=sop.id, version=sop.version_actual, pdf_storage_key=clave, pdf_contenido=pdf,
         hash_pdf=hash_pdf, fecha_firma=sop.firmado_en, es_vigente=True,
     )
     db.add(doc)
@@ -535,7 +553,7 @@ async def descargar_documento_controlado(
     ).scalar_one_or_none()
     if not doc:
         raise HTTPException(status_code=404, detail="No hay documento controlado vigente.")
-    contenido = leer_pdf(doc.pdf_storage_key)
+    contenido = doc.pdf_contenido or leer_pdf(doc.pdf_storage_key)
     if contenido is None:
         raise HTTPException(status_code=404, detail="Archivo del documento no disponible.")
     bitacora(db, doc.id, actual.id, "descarga")

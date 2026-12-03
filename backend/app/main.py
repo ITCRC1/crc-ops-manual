@@ -8,6 +8,7 @@ from app.api import (
     catalogos,
     descriptores,
     firma,
+    firma_descriptor,
     intake,
     organigrama,
     programacion,
@@ -47,6 +48,8 @@ app.include_router(firma.router)
 app.include_router(propiedad_sops.router)
 app.include_router(propiedad_armador.router)
 app.include_router(propiedad_training.router)
+# Antes que `descriptores`: /api/descriptores/pendientes-firma no debe caer en /{desc_id}.
+app.include_router(firma_descriptor.router)
 app.include_router(descriptores.router)
 app.include_router(organigrama.router)
 app.include_router(busqueda.router)

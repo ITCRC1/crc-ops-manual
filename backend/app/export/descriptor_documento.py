@@ -65,9 +65,7 @@ def construir_bloques(d: dict, meta: dict) -> list[tuple]:
         ("Versión", _txt((s.get("control_versiones") or [{}])[-1].get("version")) or f"v{meta.get('version', 1)}"),
         ("Fecha de emisión", datetime.now().strftime("%d/%m/%Y")),
     ]))
-    if meta.get("estado") != "firmado":
-        B.append(("aviso", "BORRADOR PARA REVISIÓN — Este documento no está firmado ni es un documento "
-                           "controlado. La versión oficial vive en la plataforma: " + meta.get("url", "")))
+    B.append(("aviso", aviso_estado(meta)))
 
     if not s:  # sin capa SMART: campos base
         if _txt(d.get("proposito")):
@@ -80,7 +78,7 @@ def construir_bloques(d: dict, meta: dict) -> list[tuple]:
             sec("Indicadores de desempeño"); B.append(("vinetas", _lista(d["kpis"])))
         if _txt(d.get("requisitos")):
             sec("Requisitos"); B.append(("parrafo", _txt(d["requisitos"])))
-        B.append(("firmas", _roles_descriptor(meta)))
+        B.append(("firmas", meta.get("firmas") or _roles_descriptor(meta)))
         return B
 
     if _txt(s.get("resumen_ejecutivo")):
@@ -170,7 +168,7 @@ def construir_bloques(d: dict, meta: dict) -> list[tuple]:
         B.append(("tabla", ["Versión", "Fecha", "Preparado por", "Cambios"],
                   [[_txt(v.get("version")), _txt(v.get("fecha")), _txt(v.get("preparado_por")), _txt(v.get("cambios"))] for v in CV],
                   [1.1, 1.5, 2.4, 6.8]))
-    B.append(("firmas", _roles_descriptor(meta)))
+    B.append(("firmas", meta.get("firmas") or _roles_descriptor(meta)))
     return B
 
 
@@ -184,6 +182,28 @@ def _puesto(titulo: str | None) -> str | None:
         t = " ".join(w if w.startswith("(") else (w.lower() if i and w.lower() in menores else w.capitalize())
                      for i, w in enumerate(t.lower().split()))
     return t
+
+
+def aviso_estado(meta: dict) -> str:
+    """Aviso bajo la ficha: borrador, en firma o documento controlado (firmado)."""
+    estado = meta.get("estado")
+    if estado == "firmado":
+        cuando = meta.get("fecha_firma") or ""
+        return ("DOCUMENTO CONTROLADO — Aprobado mediante firma electrónica" + (f" el {cuando}" if cuando else "")
+                + ". Esta versión no puede modificarse: cualquier cambio se hace en una nueva versión.")
+    if estado == "en_firma":
+        return ("EN PROCESO DE FIRMA — La línea de aprobación electrónica está en curso; el documento no "
+                "puede modificarse mientras se firma. Plataforma: " + meta.get("url", ""))
+    return ("BORRADOR PARA REVISIÓN — Este documento no está firmado ni es un documento "
+            "controlado. La versión oficial vive en la plataforma: " + meta.get("url", ""))
+
+
+def fila_firma(x, vacio: str) -> list[str]:
+    """Una fila de la tabla de firmas: un rol (para firmar a mano) o una tupla
+    (rol, nombre, firma, fecha) con la firma electrónica registrada."""
+    if isinstance(x, (list, tuple)):
+        return [x[0] or vacio, x[1] or vacio, x[2] or vacio, x[3] or vacio]
+    return [x, vacio, vacio, vacio]
 
 
 def _roles_descriptor(meta: dict) -> list[str]:
@@ -276,7 +296,7 @@ def render_pdf(bloques: list[tuple], meta: dict) -> bytes:
             el.append(tabla(b[1], b[2], b[3]))
         elif k == "firmas":
             V = " "  # celda en blanco para firmar (sin guion)
-            filas = [["Rol", "Nombre", "Firma", "Fecha"]] + [[rol, V, V, V] for rol in b[1]]
+            filas = [["Rol", "Nombre", "Firma", "Fecha"]] + [fila_firma(x, V) for x in b[1]]
             t = tabla(filas[0], filas[1:], [3.6, 3.2, 2.8, 1.6])
             t.setStyle(TableStyle([("TOPPADDING", (0, 1), (-1, -1), 14), ("BOTTOMPADDING", (0, 1), (-1, -1), 14)]))
             el.append(KeepTogether([P(meta.get("titulo_firmas", "Aprobación y recibido"), "sec"), t]))
@@ -448,7 +468,7 @@ def render_docx(bloques: list[tuple], meta: dict) -> bytes:
             tabla(b[1], b[2], b[3])
         elif k == "firmas":
             doc.add_heading(meta.get("titulo_firmas", "Aprobación y recibido"), level=1)
-            tabla(["Rol", "Nombre", "Firma", "Fecha"], [[rol, " ", " ", " "] for rol in b[1]],
+            tabla(["Rol", "Nombre", "Firma", "Fecha"], [fila_firma(x, " ") for x in b[1]],
                   [3.6, 3.2, 2.8, 1.6], alto=Cm(1.2))
 
     # Pie de página centrado con número de página.

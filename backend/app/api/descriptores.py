@@ -242,6 +242,18 @@ async def _documento(db: AsyncSession, desc_id: uuid.UUID, actual: UsuarioActual
         "proposito": d.proposito, "responsabilidades": d.responsabilidades,
         "nivel_autoridad": d.nivel_autoridad, "kpis": d.kpis, "requisitos": d.requisitos, "smart": d.smart,
     }
+    # Línea de aprobación: firmantes designados y sus firmas electrónicas de esta versión.
+    from app.models.puesto import DocumentoControladoDescriptor, FirmaDescriptor, FirmanteDescriptor
+    from app.services.fechas import fecha_cr
+    from app.services.linea_aprobacion import filas_firmas
+
+    firmantes = list((await db.execute(select(FirmanteDescriptor).where(FirmanteDescriptor.descriptor_id == d.id))).scalars())
+    firmas = list((await db.execute(select(FirmaDescriptor).where(
+        FirmaDescriptor.descriptor_id == d.id, FirmaDescriptor.version == d.version_actual))).scalars())
+    meta["firmas"] = await filas_firmas(db, firmantes, firmas)
+    vigente = (await db.execute(select(DocumentoControladoDescriptor).where(
+        DocumentoControladoDescriptor.descriptor_id == d.id, DocumentoControladoDescriptor.es_vigente.is_(True)))).scalar_one_or_none()
+    meta["fecha_firma"] = fecha_cr(vigente.fecha_firma) if vigente else None
     return datos, meta
 
 
@@ -310,8 +322,15 @@ async def actualizar_smart(
     db: AsyncSession = Depends(get_db), actual: UsuarioActual = Depends(editor),
 ) -> DescriptorDetalle:
     """Persiste la capa JD SMART (aditiva). No modifica los campos base ni el estado;
-    paralelo a `PUT /api/sops/{id}/smart`."""
+    paralelo a `PUT /api/sops/{id}/smart`. Un descriptor en firma o firmado no se edita:
+    los cambios van en una versión nueva."""
     d = await _get_activo(db, desc_id)
+    if d.estado not in EDITABLES:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=f"No se puede editar un descriptor en estado '{d.estado.value}'. "
+                   "Un documento firmado exige una nueva versión.",
+        )
     d.smart = datos.smart
     auditar(db, actual.id, "descriptor_puesto_master", d.id, "actualizar_smart", ip=request.client.host)
     await db.commit()

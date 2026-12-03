@@ -3,7 +3,7 @@
 import uuid
 from datetime import date, datetime, time
 
-from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Integer, String, Text, Time, UniqueConstraint
+from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Integer, LargeBinary, String, Text, Time, UniqueConstraint
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -205,6 +205,8 @@ class FirmanteSop(Base, PKMixin, TimestampMixin):
     )
     orden: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
     obligatorio: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    # Rol en la línea de aprobación (p. ej. "Revisado por", "Contraloría").
+    rol_firma: Mapped[str | None] = mapped_column(String(120), nullable=True)
 
 
 class FirmaElectronica(Base, PKMixin, TimestampMixin):
@@ -235,6 +237,8 @@ class DocumentoControlado(Base, PKMixin, TimestampMixin):
     )
     version: Mapped[int] = mapped_column(Integer, nullable=False)
     pdf_storage_key: Mapped[str | None] = mapped_column(String(300), nullable=True)
+    # El PDF vive en la base: el disco del servidor no es persistente.
+    pdf_contenido: Mapped[bytes | None] = mapped_column(LargeBinary, nullable=True)
     hash_pdf: Mapped[str | None] = mapped_column(String(128), nullable=True)
     fecha_firma: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     custodio_id: Mapped[uuid.UUID | None] = mapped_column(

@@ -22,7 +22,13 @@ from app.models.propiedad import (
     PropiedadSopBitacora,
     PropiedadTrainingManual,
 )
-from app.models.puesto import DescriptorPuestoMaster, DescriptorPuestoVersion
+from app.models.puesto import (
+    DescriptorPuestoMaster,
+    DescriptorPuestoVersion,
+    DocumentoControladoDescriptor,
+    FirmaDescriptor,
+    FirmanteDescriptor,
+)
 from app.models.sop import (
     ColaboradorSop,
     DocumentoControlado,
@@ -52,6 +58,9 @@ __all__ = [
     "DescriptorPuestoVersion",
     "Division",
     "DocumentoControlado",
+    "DocumentoControladoDescriptor",
+    "FirmaDescriptor",
+    "FirmanteDescriptor",
     "FirmaElectronica",
     "FirmanteSop",
     "InvitacionAcceso",

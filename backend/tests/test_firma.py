@@ -80,11 +80,14 @@ async def test_flujo_firma_completo(client, usuarios_firma):
     h1 = await _h(client, "firmante1@test.crc", FPASS)
     h2 = await _h(client, "firmante2@test.crc", FPASS)
     # firmante2 no puede firmar antes que el de orden 1
-    assert (await client.post(f"/api/sops/{sid}/firmar", json={}, headers=h2)).status_code == 409
+    assert (await client.post(f"/api/sops/{sid}/firmar", json={"password": FPASS}, headers=h2)).status_code == 409
+    # la firma exige la contraseña; si falta o es incorrecta responde 403 (no 401: no cierra la sesión)
+    assert (await client.post(f"/api/sops/{sid}/firmar", json={}, headers=h1)).status_code == 403
+    assert (await client.post(f"/api/sops/{sid}/firmar", json={"password": "x" + FPASS}, headers=h1)).status_code == 403
     # firma en orden
-    r1 = await client.post(f"/api/sops/{sid}/firmar", json={}, headers=h1)
+    r1 =await client.post(f"/api/sops/{sid}/firmar", json={"password": FPASS}, headers=h1)
     assert r1.status_code == 200 and r1.json()["documento_controlado"] is False, r1.text
-    r2 = await client.post(f"/api/sops/{sid}/firmar", json={}, headers=h2)
+    r2 = await client.post(f"/api/sops/{sid}/firmar", json={"password": FPASS}, headers=h2)
     assert r2.status_code == 200 and r2.json()["documento_controlado"] is True, r2.text
     # documento controlado con hash + descarga PDF
     doc = await client.get(f"/api/sops/{sid}/documento-controlado", headers=admin)
@@ -130,7 +133,7 @@ async def test_pendientes_firma_cola_del_firmante(client, usuarios_firma):
     cola_admin = (await client.get("/api/sops/pendientes-firma", headers=admin)).json()
     assert all(s["id"] != sid for s in cola_admin)
     # tras firmar, sale de la cola (queda firmado)
-    assert (await client.post(f"/api/sops/{sid}/firmar", json={}, headers=h1)).status_code == 200
+    assert (await client.post(f"/api/sops/{sid}/firmar", json={"password": FPASS}, headers=h1)).status_code == 200
     cola2 = (await client.get("/api/sops/pendientes-firma", headers=h1)).json()
     assert all(s["id"] != sid for s in cola2)
 
@@ -146,7 +149,7 @@ async def test_rechazo_invalida_firmas_parciales(client, usuarios_firma):
     await client.post(f"/api/sops/{sid}/enviar-firma", headers=admin)
     h1 = await _h(client, "firmante1@test.crc", FPASS)
     h2 = await _h(client, "firmante2@test.crc", FPASS)
-    await client.post(f"/api/sops/{sid}/firmar", json={}, headers=h1)  # firma parcial
+    await client.post(f"/api/sops/{sid}/firmar", json={"password": FPASS}, headers=h1)  # firma parcial
     # sin comentario → 422
     sin_com = await client.post(f"/api/sops/{sid}/rechazar", json={"comentario": ""}, headers=h2)
     assert sin_com.status_code == 422

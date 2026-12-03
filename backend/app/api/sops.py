@@ -426,6 +426,17 @@ async def _documento_sop(db: AsyncSession, sop_id: uuid.UUID, actual: UsuarioAct
         "frecuencia_revision": sop.frecuencia_revision.value if sop.frecuencia_revision else None,
         "smart": sop.smart,
     }
+    # Línea de aprobación: si hay firmantes designados, la tabla de firmas los muestra con su
+    # firma electrónica (nombre, fecha y hora) cuando ya firmaron esta versión.
+    from app.models.sop import FirmaElectronica, FirmanteSop
+    from app.services.fechas import fecha_cr
+    from app.services.linea_aprobacion import filas_firmas
+
+    firmantes = list((await db.execute(select(FirmanteSop).where(FirmanteSop.sop_master_id == sop.id))).scalars())
+    firmas = list((await db.execute(select(FirmaElectronica).where(
+        FirmaElectronica.sop_master_id == sop.id, FirmaElectronica.version == sop.version_actual))).scalars())
+    meta["firmas"] = await filas_firmas(db, firmantes, firmas)
+    meta["fecha_firma"] = fecha_cr(sop.firmado_en) if sop.firmado_en else None
     return datos, meta
 
 
