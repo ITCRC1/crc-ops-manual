@@ -1,0 +1,870 @@
+{
+ "JD-022": {
+  "kpis": [
+   {
+    "kpi": "% de mantenimiento preventivo ejecutado a tiempo",
+    "meta": "≥ 95 % (meta sugerida)",
+    "fuente": "Bitácora / sistema de órdenes de trabajo",
+    "definicion": "Órdenes de mantenimiento preventivo completadas dentro del plazo vs. programadas",
+    "frecuencia": "Mensual",
+    "recomendado": true,
+    "responsable": "Supervisor de Mantenimiento"
+   },
+   {
+    "kpi": "Tiempo de respuesta a requerimientos correctivos",
+    "meta": "Pendiente de confirmar",
+    "fuente": "Sistema de órdenes de trabajo",
+    "definicion": "Tiempo promedio entre reporte y atención inicial de una orden correctiva",
+    "frecuencia": "Mensual",
+    "recomendado": true,
+    "responsable": "Supervisor de Mantenimiento"
+   },
+   {
+    "kpi": "% de disponibilidad operativa de habitaciones y sistemas críticos",
+    "meta": "Pendiente de confirmar",
+    "fuente": "Reportes de inspección",
+    "definicion": "Habitaciones/sistemas disponibles vs. total (excluye fuera de servicio por mantenimiento)",
+    "frecuencia": "Mensual",
+    "recomendado": true,
+    "responsable": "Supervisor de Mantenimiento"
+   },
+   {
+    "kpi": "% de vehículos y embarcaciones con inspección/mantenimiento al día",
+    "meta": "Pendiente de confirmar",
+    "fuente": "Checklists de inspección",
+    "definicion": "Unidades con checklist/mantenimiento vigente vs. total de la flota",
+    "frecuencia": "Mensual",
+    "recomendado": true,
+    "responsable": "Supervisor de Mantenimiento"
+   },
+   {
+    "kpi": "Exactitud de inventario de herramientas y repuestos",
+    "meta": "Pendiente de confirmar",
+    "fuente": "Conteos de bodega",
+    "definicion": "Coincidencia entre inventario físico y registro",
+    "frecuencia": "Mensual",
+    "recomendado": true,
+    "responsable": "Supervisor de Mantenimiento"
+   },
+   {
+    "kpi": "Incidentes de seguridad en trabajos de mantenimiento",
+    "meta": "0 accidentes laborales en el equipo (meta sugerida)",
+    "fuente": "Registros de seguridad",
+    "definicion": "Número de accidentes/incidentes de seguridad industrial en tareas del área",
+    "frecuencia": "Mensual",
+    "recomendado": true,
+    "responsable": "Supervisor de Mantenimiento"
+   },
+   {
+    "kpi": "Tiempo de reporte/escalamiento de fallas críticas",
+    "meta": "Pendiente de confirmar",
+    "fuente": "Reportes de falla crítica",
+    "definicion": "Tiempo entre detección y escalamiento de una falla crítica o condición insegura",
+    "frecuencia": "Por evento",
+    "recomendado": true,
+    "responsable": "Supervisor de Mantenimiento"
+   },
+   {
+    "kpi": "Órdenes de trabajo urgentes atendidas en menos de 1 hora",
+    "meta": "≥ 90 % (meta sugerida)",
+    "fuente": "Órdenes de trabajo",
+    "definicion": "Órdenes urgentes cuya atención inicia en menos de 1 hora desde el reporte.",
+    "frecuencia": "Mensual",
+    "recomendado": true,
+    "responsable": "Supervisor de Mantenimiento"
+   },
+   {
+    "kpi": "Interrupciones de electricidad o agua que afectan al huésped",
+    "meta": "0 (meta sugerida)",
+    "fuente": "Bitácora de sistemas críticos",
+    "definicion": "Cortes de electricidad o agua percibidos por huéspedes.",
+    "frecuencia": "Mensual",
+    "recomendado": true,
+    "responsable": "Supervisor de Mantenimiento"
+   },
+   {
+    "kpi": "Habitaciones fuera de servicio por mantenimiento",
+    "meta": "Mínimo posible (meta sugerida)",
+    "fuente": "Reporte de estatus de habitaciones",
+    "definicion": "Noches-habitación fuera de servicio por causas de mantenimiento.",
+    "frecuencia": "Mensual",
+    "recomendado": true,
+    "responsable": "Supervisor de Mantenimiento"
+   },
+   {
+    "kpi": "Costo de mantenimiento",
+    "meta": "Según presupuesto (meta sugerida)",
+    "fuente": "Reporte de costos",
+    "definicion": "Gasto de mantenimiento comparado con el presupuesto.",
+    "frecuencia": "Mensual",
+    "recomendado": true,
+    "responsable": "Supervisor de Mantenimiento"
+   },
+   {
+    "kpi": "Horas extra como % de las horas totales del departamento",
+    "meta": "Pendiente de confirmar",
+    "fuente": "Reporte de planilla y control de horas",
+    "definicion": "Horas extra pagadas divididas entre el total de horas trabajadas por el equipo.",
+    "frecuencia": "Mensual",
+    "recomendado": true,
+    "responsable": "Supervisor de Mantenimiento"
+   },
+   {
+    "kpi": "Cumplimiento del presupuesto departamental (gasto real vs. presupuesto)",
+    "meta": "Pendiente de confirmar",
+    "fuente": "Reporte Budget vs Actual",
+    "definicion": "Variación porcentual del gasto real del departamento frente al presupuesto del mes.",
+    "frecuencia": "Mensual",
+    "recomendado": true,
+    "responsable": "Supervisor de Mantenimiento"
+   }
+  ],
+  "codigo": "JD-022",
+  "titulo": "Supervisor de Mantenimiento",
+  "formato": "JD-SMART-1.0",
+  "objetivo": "Garantizar la seguridad operativa, la continuidad del servicio y la conservación del activo mediante la planificación y ejecución del mantenimiento preventivo y correctivo de toda la propiedad (habitaciones, áreas públicas, infraestructura, equipos y vehículos).",
+  "autoridad": [
+   {
+    "debe_escalar": "JD-028 cuando exceda capacidad operativa (pendiente de confirmar título)",
+    "puede_aprobar": "Supervisor de Mantenimiento (autoridad operativa sobre el equipo de mantenimiento)",
+    "tipo_decision": "Priorización de trabajos correctivos",
+    "debe_consultar": "Áreas afectadas (Housekeeping, Front Desk) según impacto"
+   },
+   {
+    "debe_escalar": "JD-028 (pendiente de confirmar)",
+    "puede_aprobar": "Supervisor de Mantenimiento (autoridad operativa sobre el equipo)",
+    "tipo_decision": "Dirección y asignación del equipo de mantenimiento",
+    "debe_consultar": ""
+   },
+   {
+    "debe_escalar": "Sí — escalamiento a superior/JD-028; límites y montos de autoridad pendientes de confirmar",
+    "puede_aprobar": "Pendiente de confirmar (el puesto escala, no aprueba)",
+    "tipo_decision": "Inversiones mayores y riesgos críticos",
+    "debe_consultar": ""
+   },
+   {
+    "debe_escalar": "Informa a Gerencia y Recepción",
+    "puede_aprobar": "Supervisor de Mantenimiento",
+    "tipo_decision": "Poner fuera de servicio una habitación, equipo o área insegura",
+    "debe_consultar": "-"
+   },
+   {
+    "debe_escalar": "Gerencia si excede el límite",
+    "puede_aprobar": "Sí, dentro del límite que defina Gerencia (monto pendiente de confirmar)",
+    "tipo_decision": "Compras menores urgentes",
+    "debe_consultar": "-"
+   },
+   {
+    "debe_escalar": "Gerencia",
+    "puede_aprobar": "No — requiere aprobación de Gerencia",
+    "tipo_decision": "Contratación de servicios externos, compras mayores y acciones disciplinarias formales",
+    "debe_consultar": "-"
+   },
+   {
+    "debe_escalar": "Gerencia de Operaciones cuando exceda el presupuesto laboral o la guía de dotación (HR-0010)",
+    "puede_aprobar": "Supervisor de Mantenimiento, dentro del presupuesto laboral y de los límites legales (HR-0006)",
+    "tipo_decision": "Aprobación previa de horas extra de su equipo",
+    "debe_consultar": "Recursos Humanos / Planilla"
+   },
+   {
+    "debe_escalar": "Gerencia de Operaciones",
+    "puede_aprobar": "No — requiere aprobación de Gerencia de Operaciones",
+    "tipo_decision": "Gasto o dotación por encima del presupuesto o de la guía de dotación",
+    "debe_consultar": "Finanzas / Contraloría"
+   }
+  ],
+  "reporta_a": "JD-028 (título del puesto pendiente de confirmar)",
+  "supervisa": [
+   "Equipo de mantenimiento (puestos específicos y número de reportes pendientes de confirmar)",
+   "Técnicos y asistentes de mantenimiento",
+   "Personal de jardinería",
+   "Contratistas externos (supervisión de sus trabajos)"
+  ],
+  "departamento": "Mantenimiento",
+  "perfil_exito": "Un Supervisor de Mantenimiento exitoso mantiene la propiedad operando sin interrupciones: cumple el programa preventivo, resuelve los correctivos con rapidez priorizando la seguridad y la experiencia del huésped, conserva el activo (habitaciones, infraestructura, equipos, vehículos y embarcaciones), mantiene registros y bitácoras completas, coordina fluidamente con Housekeeping y Front Desk, y escala oportunamente los riesgos críticos e inversiones mayores conforme a los SOPs vigentes.",
+  "matriz_jd_sop": [
+   {
+    "kpi": "% preventivos ejecutados a tiempo",
+    "rol": "Supervisor de Mantenimiento",
+    "sop": "Programa de Mantenimiento Preventivo (Marco General)",
+    "control": "Cumplimiento del calendario de rutinas",
+    "evidencia": "Bitácoras y órdenes de trabajo",
+    "codigo_sop": "MANT-0001",
+    "responsabilidad": "Programa de mantenimiento preventivo y correctivo"
+   },
+   {
+    "kpi": "% disponibilidad de habitaciones",
+    "rol": "Supervisor de Mantenimiento",
+    "sop": "Mantenimiento de Climatización (A/C) y Confort de Habitaciones/Villas",
+    "control": "Verificación periódica de equipos A/C",
+    "evidencia": "Bitácora de climatización",
+    "codigo_sop": "MANT-0007",
+    "responsabilidad": "Confort de habitaciones/áreas (climatización)"
+   },
+   {
+    "kpi": "% disponibilidad de sistemas críticos",
+    "rol": "Supervisor de Mantenimiento",
+    "sop": "Mantenimiento de Planta de Agua Potable y Aguas Residuales",
+    "control": "Verificación de planta de agua",
+    "evidencia": "Bitácora de planta",
+    "codigo_sop": "MANT-0005",
+    "responsabilidad": "Infraestructura crítica de agua"
+   },
+   {
+    "kpi": "% unidades con inspección al día",
+    "rol": "Supervisor de Mantenimiento",
+    "sop": "Inspección, checklist y mantenimiento preventivo de vehículos y embarcaciones",
+    "control": "Checklist de inspección",
+    "evidencia": "Checklists firmados",
+    "codigo_sop": "GE-0019",
+    "responsabilidad": "Mantenimiento de vehículos y embarcaciones"
+   },
+   {
+    "kpi": "% embarcaciones operativas",
+    "rol": "Supervisor de Mantenimiento",
+    "sop": "Mantenimiento de Embarcaciones y Equipo Marítimo",
+    "control": "Rutinas de mantenimiento marítimo",
+    "evidencia": "Bitácora marítima",
+    "codigo_sop": "MANT-0004",
+    "responsabilidad": "Mantenimiento de equipo marítimo"
+   },
+   {
+    "kpi": "Exactitud de inventario",
+    "rol": "Supervisor de Mantenimiento",
+    "sop": "Control de Inventarios de Bodega (No Producción)",
+    "control": "Custodia y conteo de inventario",
+    "evidencia": "Conteos y salidas de bodega",
+    "codigo_sop": "FIN-0047",
+    "responsabilidad": "Control de herramientas y repuestos"
+   },
+   {
+    "kpi": "% faltantes",
+    "rol": "Supervisor de Mantenimiento",
+    "sop": "Requisiciones de Compra (PR)",
+    "control": "Requisición formal",
+    "evidencia": "PR aprobadas",
+    "codigo_sop": "FIN-0021",
+    "responsabilidad": "Requisición de repuestos/materiales"
+   },
+   {
+    "kpi": "Tiempo de reporte/escalamiento",
+    "rol": "Supervisor de Mantenimiento",
+    "sop": "Continuidad Operativa ante Fallas Críticas",
+    "control": "Escalamiento por severidad",
+    "evidencia": "Reportes de falla",
+    "codigo_sop": "CR-0006",
+    "responsabilidad": "Reporte y escalamiento de fallas críticas"
+   },
+   {
+    "kpi": "% trabajos externos con proveedor evaluado",
+    "rol": "Supervisor de Mantenimiento",
+    "sop": "Alta, Evaluación y Control de Proveedores",
+    "control": "Proveedor evaluado y aprobado",
+    "evidencia": "Registro de proveedores",
+    "codigo_sop": "FIN-0024",
+    "responsabilidad": "Coordinación de trabajos externos (proveedores)"
+   },
+   {
+    "kpi": "% trabajos externos con PO",
+    "rol": "Supervisor de Mantenimiento",
+    "sop": "Órdenes de Compra (PO)",
+    "control": "Orden de compra formal",
+    "evidencia": "PO emitidas",
+    "codigo_sop": "FIN-0023",
+    "responsabilidad": "Respaldo de contratación de trabajos externos"
+   }
+  ],
+  "resumen_puesto": "El Supervisor de Mantenimiento lidera, coordina y ejecuta el mantenimiento preventivo y correctivo de toda la propiedad, incluyendo habitaciones, áreas públicas, infraestructura, equipos y vehículos. Ejerce autoridad operativa sobre el equipo de mantenimiento, prioriza los trabajos correctivos según el impacto en la operación y escala las inversiones mayores y los riesgos críticos. Su gestión asegura seguridad operativa, continuidad del servicio y conservación del activo.",
+  "control_versiones": [
+   {
+    "fecha": "2026-07-10",
+    "cambios": "Reformateado al estándar JD SMART y conectado a SOPs; auditado (se removió referencia a 'OPERA' y se ajustó meta del KPI de seguridad a pendiente)",
+    "version": "V1.0",
+    "aprobado_por": "Pendiente de confirmar",
+    "revisado_por": "Pendiente de confirmar",
+    "preparado_por": "Reformateo JD SMART (IA) — validar",
+    "proxima_revision": "Pendiente de confirmar"
+   },
+   {
+    "fecha": "2026-12-03",
+    "cambios": "Se agregó, sin modificar el contenido existente, lo que aporta el documento «Descripciones de Puesto – Corcovado Wilderness Lodge» (dic. 2026): responsabilidades, KPIs con meta sugerida, límites de autoridad, requisitos, competencias, relaciones y condiciones de trabajo.",
+    "version": "V1.1",
+    "aprobado_por": "Pendiente de confirmar",
+    "revisado_por": "Pendiente de confirmar",
+    "preparado_por": "Complemento JD SMART (IA) — validar",
+    "proxima_revision": "Pendiente de confirmar"
+   },
+   {
+    "fecha": "2026-12-03",
+    "cambios": "Se agregaron, sin modificar el contenido existente, las responsabilidades de labor management, control y aprobación de horas extra, apoyo al presupuesto anual, control mensual del presupuesto según la ocupación proyectada y revisión de necesidades de recursos vs. fondos presupuestados (instrucción del Finance Controller).",
+    "version": "V1.2",
+    "aprobado_por": "Pendiente de confirmar",
+    "revisado_por": "Pendiente de confirmar",
+    "preparado_por": "Complemento JD SMART (IA) — validar",
+    "proxima_revision": "Pendiente de confirmar"
+   }
+  ],
+  "resumen_ejecutivo": "Reformateo del Job Description JD-022 (Supervisor de Mantenimiento) al estándar JD SMART, conservando íntegramente el propósito, las responsabilidades y el nivel de autoridad del documento original. Se reescribieron las responsabilidades en formato SMART (acción + frecuencia + resultado + evidencia) sin agregar autoridad, montos ni jerarquías no declaradas. Se conectó cada responsabilidad con los SOPs existentes del índice por significado: las responsabilidades técnicas de mantenimiento enlazan con la familia MANT (MANT-0001, MANT-0005, MANT-0007) y con GE-0019/MANT-0004 (vehículos/embarcaciones); el reporte de fallas críticas enlaza con CR-0006; el control de herramientas/repuestos con FIN-0047/FIN-0021; y los trabajos externos con FIN-0024/FIN-0023. Las responsabilidades sin SOP claro en el índice (coordinación de discrepancias con Housekeeping/Front Desk, priorización por ocupación, seguridad industrial y proyectos menores) se listaron como SOPs recomendados. Todos los KPIs son propuestos (recomendado=true) porque el JD original no enunciaba indicadores. Los requisitos no venían en el original y quedan como pendiente de confirmar. Auditoría: se removió una referencia a 'OPERA' (sistema no mencionado en el JD) en la fuente de un KPI y se cambió la meta '0' del KPI de seguridad a pendiente de confirmar por tratarse de un umbral no declarado.",
+  "sops_recomendados": [
+   {
+    "depto": "Mantenimiento / Guest Experience",
+    "prioridad": "Media",
+    "justificacion": "El índice no contiene un SOP que regule el flujo de discrepancias/solicitudes entre Mantenimiento, Housekeeping y Front Desk",
+    "sop_recomendado": "SOP de coordinación interdepartamental de discrepancias y solicitudes de mantenimiento de habitaciones",
+    "responsabilidad_sin_sop": "Coordinar con Housekeeping y Front Desk la resolución de discrepancias de habitaciones"
+   },
+   {
+    "depto": "Mantenimiento",
+    "prioridad": "Media",
+    "justificacion": "No existe en el índice un SOP de mantenimiento que ligue la asignación de trabajos al pronóstico de ocupación",
+    "sop_recomendado": "SOP de priorización y programación diaria de trabajos de mantenimiento según forecast de ocupación",
+    "responsabilidad_sin_sop": "Priorizar trabajos de mantenimiento según ocupación, llegadas y eventos"
+   },
+   {
+    "depto": "Mantenimiento",
+    "prioridad": "Alta",
+    "justificacion": "El índice no incluye un SOP de seguridad industrial aplicable a las tareas de mantenimiento",
+    "sop_recomendado": "SOP de seguridad industrial y salud ocupacional para trabajos de mantenimiento (EPP, trabajos de riesgo)",
+    "responsabilidad_sin_sop": "Asegurar el cumplimiento de normas de seguridad industrial en los trabajos de mantenimiento"
+   },
+   {
+    "depto": "Mantenimiento",
+    "prioridad": "Baja",
+    "justificacion": "No hay en el índice un SOP específico para proyectos menores de infraestructura",
+    "sop_recomendado": "SOP de gestión de proyectos menores de infraestructura",
+    "responsabilidad_sin_sop": "Apoyar proyectos menores de infraestructura"
+   }
+  ],
+  "sops_relacionados": [
+   {
+    "rol": "Responsable de ejecución y registro",
+    "estado": "Conectado",
+    "relacion": "Marco que rige la planificación, ejecución y registro del mantenimiento preventivo y correctivo",
+    "depto_sop": "Mantenimiento",
+    "evidencia": "Programa de mantenimiento y bitácoras",
+    "codigo_sop": "MANT-0001",
+    "frecuencia": "Continua",
+    "nombre_sop": "Programa de Mantenimiento Preventivo (Marco General)"
+   },
+   {
+    "rol": "Responsable de ejecución",
+    "estado": "Conectado",
+    "relacion": "Garantiza el funcionamiento óptimo del confort en habitaciones y áreas",
+    "depto_sop": "Mantenimiento",
+    "evidencia": "Bitácora de sistemas de climatización",
+    "codigo_sop": "MANT-0007",
+    "frecuencia": "Periódica",
+    "nombre_sop": "Mantenimiento de Climatización (A/C) y Confort de Habitaciones/Villas"
+   },
+   {
+    "rol": "Responsable de ejecución",
+    "estado": "Requiere validación",
+    "relacion": "Asegura la continuidad de infraestructura crítica de agua",
+    "depto_sop": "Utilities",
+    "evidencia": "Bitácora de planta de agua",
+    "codigo_sop": "MANT-0005",
+    "frecuencia": "Periódica",
+    "nombre_sop": "Mantenimiento de Planta de Agua Potable y Aguas Residuales"
+   },
+   {
+    "rol": "Responsable de supervisión",
+    "estado": "Conectado",
+    "relacion": "Rige la inspección y mantenimiento de vehículos y embarcaciones que el puesto supervisa",
+    "depto_sop": "Transporte",
+    "evidencia": "Checklists de inspección",
+    "codigo_sop": "GE-0019",
+    "frecuencia": "Según calendario",
+    "nombre_sop": "Inspección, checklist y mantenimiento preventivo de vehículos y embarcaciones"
+   },
+   {
+    "rol": "Responsable de supervisión",
+    "estado": "Requiere validación",
+    "relacion": "Mantenimiento técnico de embarcaciones y equipo marítimo",
+    "depto_sop": "Transporte",
+    "evidencia": "Bitácora de mantenimiento marítimo",
+    "codigo_sop": "MANT-0004",
+    "frecuencia": "Según calendario",
+    "nombre_sop": "Mantenimiento de Embarcaciones y Equipo Marítimo"
+   },
+   {
+    "rol": "Solicitante / Responsable de control de uso",
+    "estado": "Requiere validación",
+    "relacion": "Control de herramientas y repuestos custodiados en bodega",
+    "depto_sop": "Bodegas",
+    "evidencia": "Salidas de bodega y conteos",
+    "codigo_sop": "FIN-0047",
+    "frecuencia": "Continua",
+    "nombre_sop": "Control de Inventarios de Bodega (No Producción)"
+   },
+   {
+    "rol": "Solicitante",
+    "estado": "Requiere validación",
+    "relacion": "Requisición de repuestos y materiales de mantenimiento",
+    "depto_sop": "Compras",
+    "evidencia": "Requisiciones de compra",
+    "codigo_sop": "FIN-0021",
+    "frecuencia": "Por evento",
+    "nombre_sop": "Requisiciones de Compra (PR)"
+   },
+   {
+    "rol": "Responsable de reporte y escalamiento",
+    "estado": "Conectado",
+    "relacion": "Reporte y escalamiento de fallas críticas y condiciones inseguras",
+    "depto_sop": "Gerencia General",
+    "evidencia": "Reportes de fallas críticas",
+    "codigo_sop": "CR-0006",
+    "frecuencia": "Inmediata al detectarse",
+    "nombre_sop": "Continuidad Operativa ante Fallas Críticas"
+   },
+   {
+    "rol": "Solicitante / Coordinador",
+    "estado": "Requiere validación",
+    "relacion": "Evaluación y control de proveedores/contratistas de trabajos externos",
+    "depto_sop": "Compras",
+    "evidencia": "Registro de proveedores",
+    "codigo_sop": "FIN-0024",
+    "frecuencia": "Por evento",
+    "nombre_sop": "Alta, Evaluación y Control de Proveedores"
+   },
+   {
+    "rol": "Solicitante",
+    "estado": "Requiere validación",
+    "relacion": "Respaldo documental de la contratación de trabajos externos",
+    "depto_sop": "Compras",
+    "evidencia": "Órdenes de compra",
+    "codigo_sop": "FIN-0023",
+    "frecuencia": "Por evento",
+    "nombre_sop": "Órdenes de Compra (PO)"
+   },
+   {
+    "rol": "Responsable de ejecución",
+    "estado": "Requiere validación",
+    "relacion": "Operar y mantener la generación eléctrica del lodge: planta eléctrica, paneles solares, baterías e inversores, según aplique.",
+    "depto_sop": "Utilities",
+    "evidencia": "Bitácora de generación eléctrica",
+    "codigo_sop": "MANT-0002",
+    "frecuencia": "Diaria / según rutina",
+    "nombre_sop": "Mantenimiento de Generadores y Sistema Eléctrico — Corcovado Wilderness Lodge"
+   },
+   {
+    "rol": "Responsable de ejecución",
+    "estado": "Requiere validación",
+    "relacion": "Operar y mantener la generación eléctrica del lodge: planta eléctrica, paneles solares, baterías e inversores, según aplique.",
+    "depto_sop": "Utilities",
+    "evidencia": "Bitácora de generación eléctrica",
+    "codigo_sop": "MANT-0003",
+    "frecuencia": "Diaria / según rutina",
+    "nombre_sop": "Mantenimiento de Paneles Solares y Almacenamiento de Energía (Sistema Fotovoltaico)"
+   },
+   {
+    "rol": "Responsable de ejecución",
+    "estado": "Requiere validación",
+    "relacion": "Programar el mantenimiento de refrigeradores, cámaras de frío, ventiladores y equipo de cocina.",
+    "depto_sop": "Mantenimiento",
+    "evidencia": "Órdenes de mantenimiento preventivo",
+    "codigo_sop": "MANT-0006",
+    "frecuencia": "Según plan",
+    "nombre_sop": "Mantenimiento de Equipo de Cocina y Cadena de Frío"
+   },
+   {
+    "rol": "Solicitante / Responsable de control",
+    "estado": "Requiere validación",
+    "relacion": "Mantener un stock mínimo de repuestos críticos y de combustible para la planta, solicitar las compras con anticipación y verificar la calidad de lo recibido.",
+    "depto_sop": "Área de Recibo",
+    "evidencia": "Listado de stock mínimo, conteos y actas de recepción",
+    "codigo_sop": "FIN-0049",
+    "frecuencia": "Mensual",
+    "nombre_sop": "Recepción de Mercancías (Goods Receiving)"
+   },
+   {
+    "rol": "Colabora",
+    "estado": "Requiere validación",
+    "relacion": "Presentar a Gerencia el reporte mensual (trabajos realizados, pendientes, costos y consumos) y proponer el presupuesto anual de mantenimiento y los proyectos de mejora.",
+    "depto_sop": "Finanzas y Contabilidad",
+    "evidencia": "Reporte mensual y propuesta de presupuesto anual",
+    "codigo_sop": "FIN-0006",
+    "frecuencia": "Mensual / Anual",
+    "nombre_sop": "Budget vs Actual, Variance Analysis & Rolling Forecast"
+   },
+   {
+    "rol": "Responsable",
+    "estado": "Requiere validación",
+    "relacion": "Administrar la mano de obra (labor management) del equipo de Mantenimiento: construir los roles de turno dentro de los estándares de la guía de dotación (staffing guide), ajustarlos según la ocupación proyectada y justificar las excepciones.",
+    "depto_sop": "Recursos Humanos",
+    "evidencia": "Rol de turnos comparado con el estándar de dotación",
+    "codigo_sop": "HR-0010",
+    "frecuencia": "Semanal",
+    "nombre_sop": "Estándares de Mano de Obra (Fijos y Variables) y Guía de Dotación (Staffing Guide) por Unidad de Negocio"
+   },
+   {
+    "rol": "Responsable",
+    "estado": "Requiere validación",
+    "relacion": "Administrar la mano de obra (labor management) del equipo de Mantenimiento: construir los roles de turno dentro de los estándares de la guía de dotación (staffing guide), ajustarlos según la ocupación proyectada y justificar las excepciones.",
+    "depto_sop": "Planilla",
+    "evidencia": "Rol de turnos comparado con el estándar de dotación",
+    "codigo_sop": "HR-0006",
+    "frecuencia": "Semanal",
+    "nombre_sop": "Control de Horas, Turnos y Horas Extra"
+   },
+   {
+    "rol": "Responsable (explica variaciones)",
+    "estado": "Requiere validación",
+    "relacion": "Llevar el control mensual del presupuesto de su departamento y de su cumplimiento, explicando las variaciones y ajustando el gasto y la dotación del mes siguiente según la tendencia de ocupación proyectada.",
+    "depto_sop": "Revenue",
+    "evidencia": "Reporte mensual de presupuesto vs. real con explicación de variaciones",
+    "codigo_sop": "SM-0010",
+    "frecuencia": "Mensual",
+    "nombre_sop": "Forecast Comercial Mensual"
+   }
+  ],
+  "horario_condiciones": "Tiempo completo, con disponibilidad para emergencias fuera de horario, fines de semana y feriados. Lodge remoto con acceso por bote. Trabajo físico, en alturas, a la intemperie y bajo lluvia; exposición a electricidad, herramientas y químicos con el equipo de protección adecuado.",
+  "pendiente_confirmar": [
+   "Título del puesto al que reporta (JD-028): confirmar denominación",
+   "Límites y montos de autoridad de aprobación (a partir de qué monto se escala una inversión mayor)",
+   "Salario y beneficios",
+   "Validar el enlace de las responsabilidades de coordinación (discrepancias), priorización por ocupación, seguridad industrial y proyectos menores: hoy no tienen SOP en el índice y se propusieron como SOPs recomendados",
+   "Validar con Recursos Humanos y Gerencia lo incorporado desde el documento «Descripciones de Puesto – Corcovado Wilderness Lodge» (dic. 2026): requisitos, competencias, condiciones de trabajo, límites de autoridad y metas de KPI (son metas sugeridas). La línea de reporte del documento es 'Gerente General / Gerente de Operaciones', a ajustar según el organigrama real.",
+   "Monto del límite para compras menores urgentes y umbral de 'compra mayor' / 'inversión mayor'.",
+   "El documento indica que el puesto lo ocupan dos personas con la misma descripción; definir si se dividen funciones (infraestructura y edificaciones vs. sistemas, equipos y planta).",
+   "Validar el alcance de MANT-0002 (generadores / sistema eléctrico), MANT-0003 (paneles solares) y MANT-0006 (equipo de cocina / cadena de frío), ahora enlazados por las responsabilidades agregadas.",
+   "Labor y presupuesto (agregado el 2026-12-03 por instrucción del Finance Controller): confirmar el tope de horas extra que el puesto puede aprobar sin escalar a Gerencia, y las metas de los KPIs de horas extra y de cumplimiento presupuestario."
+  ],
+  "relaciones_externas": [
+   "Proveedores y contratistas de trabajos externos de mantenimiento (según SOP de proveedores)",
+   "Técnicos especializados y proveedores de repuestos y materiales",
+   "Ministerio de Salud (agua potable y aguas residuales)"
+  ],
+  "relaciones_internas": [
+   {
+    "motivo": "Resolución de discrepancias de habitaciones y solicitudes de servicio",
+    "frecuencia": "Diaria",
+    "area_puesto": "Housekeeping"
+   },
+   {
+    "motivo": "Coordinación de trabajos según llegadas, ocupación y solicitudes de huéspedes",
+    "frecuencia": "Diaria",
+    "area_puesto": "Front Desk / Recepción"
+   },
+   {
+    "motivo": "Reporte, escalamiento de riesgos críticos e inversiones mayores",
+    "frecuencia": "Según necesidad",
+    "area_puesto": "JD-028 (superior — título pendiente de confirmar)"
+   },
+   {
+    "motivo": "Requisición de repuestos y control de inventario de herramientas",
+    "frecuencia": "Según necesidad",
+    "area_puesto": "Compras / Bodegas"
+   },
+   {
+    "motivo": "Revisión de extintores, alarmas, señalización e iluminación de emergencia",
+    "frecuencia": "Mensual",
+    "area_puesto": "Seguridad"
+   },
+   {
+    "motivo": "Logística de materiales y reparaciones de embarcaciones",
+    "frecuencia": "Según necesidad",
+    "area_puesto": "Capitanes de Bote"
+   },
+   {
+    "motivo": "Mantenimiento de equipo de cocina y cadena de frío",
+    "frecuencia": "Según plan",
+    "area_puesto": "Alimentos y Bebidas"
+   },
+   {
+    "motivo": "Control y reporte de horas, turnos y horas extra",
+    "frecuencia": "Semanal",
+    "area_puesto": "Recursos Humanos / Planilla"
+   },
+   {
+    "motivo": "Presupuesto anual y revisión mensual de presupuesto vs. real",
+    "frecuencia": "Mensual",
+    "area_puesto": "Finanzas / Contraloría"
+   }
+  ],
+  "competencias_tecnicas": [
+   "Mantenimiento preventivo y correctivo (habitaciones, áreas públicas, infraestructura y equipos)",
+   "Gestión de activos, vehículos y equipos operativos",
+   "Control de herramientas, repuestos e inventario",
+   "Conocimiento de normas de seguridad industrial (nivel específico pendiente de confirmar)",
+   "Electricidad residencial e industrial, plantas eléctricas y sistemas solares",
+   "Plomería, bombas, tratamiento de agua potable y aguas residuales",
+   "Refrigeración y aire acondicionado",
+   "Carpintería, pintura y mantenimiento de estructuras de madera"
+  ],
+  "experiencia_formacion": "Técnico en Electromecánica, Electricidad, Mantenimiento Industrial, Refrigeración o afín. Mínimo 3 años en mantenimiento, al menos 1 como supervisor; deseable en hoteles o lodges remotos. Deseables: trabajo seguro en alturas, primeros auxilios y licencia de conducir. Inglés básico.",
+  "responsabilidades_smart": [
+   {
+    "n": 1,
+    "kpi": "% de órdenes de mantenimiento preventivo ejecutadas a tiempo vs. programadas",
+    "rol_sop": "Responsable de ejecución",
+    "evidencia": "Programa/calendario de mantenimiento preventivo y bitácora de ejecución",
+    "frecuencia": "Continua; planificación mensual y ejecución diaria/semanal según calendario",
+    "responsabilidad": "Planificar y ejecutar el programa de mantenimiento preventivo de toda la propiedad (habitaciones, áreas públicas, infraestructura y equipos), cumpliendo el calendario de rutinas establecido para preservar el activo y evitar fallas.",
+    "sop_relacionado": "MANT-0001"
+   },
+   {
+    "n": 2,
+    "kpi": "Tiempo promedio de respuesta y de resolución de órdenes correctivas",
+    "rol_sop": "Responsable de ejecución",
+    "evidencia": "Órdenes de trabajo correctivo y bitácora de atención",
+    "frecuencia": "Continua (según se generen los requerimientos)",
+    "responsabilidad": "Atender de forma inmediata los requerimientos de mantenimiento correctivo, priorizándolos según su impacto en la seguridad y en la continuidad del servicio, dejando registro de cada intervención.",
+    "sop_relacionado": "MANT-0001"
+   },
+   {
+    "n": 3,
+    "kpi": "% de disponibilidad operativa de habitaciones y sistemas críticos (sin fuera de servicio por mantenimiento)",
+    "rol_sop": "Responsable de ejecución",
+    "evidencia": "Reportes de inspección de habitaciones/áreas públicas y bitácoras de sistemas",
+    "frecuencia": "Continua; verificaciones periódicas según SOP de cada sistema",
+    "responsabilidad": "Asegurar el funcionamiento óptimo de las habitaciones, áreas públicas e infraestructura, incluyendo los sistemas de climatización/confort y el suministro de agua potable y tratamiento de aguas residuales.",
+    "sop_relacionado": "MANT-0007; MANT-0005"
+   },
+   {
+    "n": 4,
+    "kpi": "% de vehículos y embarcaciones con inspección/mantenimiento al día",
+    "rol_sop": "Responsable de supervisión",
+    "evidencia": "Checklists de inspección y bitácoras de mantenimiento de vehículos y embarcaciones",
+    "frecuencia": "Según calendario de inspección de cada unidad/equipo",
+    "responsabilidad": "Supervisar el mantenimiento preventivo y correctivo de los vehículos, embarcaciones y equipos operativos, verificando checklists e inspecciones que garanticen su disponibilidad y operación segura.",
+    "sop_relacionado": "GE-0019; MANT-0004"
+   },
+   {
+    "n": 5,
+    "kpi": "Exactitud de inventario de herramientas y repuestos; % de faltantes",
+    "rol_sop": "Solicitante / Responsable de control de uso",
+    "evidencia": "Requisiciones, salidas de bodega y conteos de inventario",
+    "frecuencia": "Continua; conteos y requisiciones periódicas",
+    "responsabilidad": "Controlar el uso adecuado de herramientas y repuestos, gestionando su requisición, custodia y consumo para evitar desabasto y desperdicio.",
+    "sop_relacionado": "FIN-0047; FIN-0021"
+   },
+   {
+    "n": 6,
+    "kpi": "% de órdenes de trabajo con bitácora completa y cerrada",
+    "rol_sop": "Responsable de registro",
+    "evidencia": "Bitácoras y órdenes de trabajo del área de mantenimiento",
+    "frecuencia": "Diaria (por cada intervención)",
+    "responsabilidad": "Mantener registros y bitácoras actualizadas de todos los trabajos de mantenimiento realizados (preventivos y correctivos), como evidencia de trazabilidad y soporte para decisiones de conservación del activo.",
+    "sop_relacionado": "MANT-0001"
+   },
+   {
+    "n": 7,
+    "kpi": "Tiempo de resolución de discrepancias reportadas por Housekeeping/Front Desk",
+    "rol_sop": "Coordinador",
+    "evidencia": "Registro de solicitudes/discrepancias y su cierre",
+    "frecuencia": "Diaria",
+    "responsabilidad": "Coordinar con Housekeeping y Front Desk la resolución de discrepancias de habitaciones y solicitudes de servicio, asegurando que las intervenciones no afecten la experiencia del huésped.",
+    "sop_relacionado": ""
+   },
+   {
+    "n": 8,
+    "kpi": "% de habitaciones y áreas listas antes de llegadas/eventos",
+    "rol_sop": "Responsable de priorización",
+    "evidencia": "Plan diario de asignación de trabajos vs. forecast de ocupación",
+    "frecuencia": "Diaria (con base en el forecast/pronóstico de ocupación)",
+    "responsabilidad": "Priorizar los trabajos de mantenimiento según ocupación, llegadas y eventos, alineando la asignación del equipo con las necesidades operativas del día.",
+    "sop_relacionado": ""
+   },
+   {
+    "n": 9,
+    "kpi": "% de proyectos menores entregados en el plazo acordado",
+    "rol_sop": "Apoyo de ejecución",
+    "evidencia": "Registro de proyectos menores y su avance/entrega",
+    "frecuencia": "Por evento (según proyectos aprobados)",
+    "responsabilidad": "Apoyar la ejecución de proyectos menores de infraestructura, aportando mano de obra y supervisión técnica dentro del alcance operativo del área.",
+    "sop_relacionado": ""
+   },
+   {
+    "n": 10,
+    "kpi": "Número de incidentes/accidentes de seguridad en trabajos de mantenimiento",
+    "rol_sop": "Responsable de cumplimiento",
+    "evidencia": "Registros de cumplimiento de seguridad y uso de EPP",
+    "frecuencia": "Continua",
+    "responsabilidad": "Asegurar el cumplimiento de las normas de seguridad industrial en todos los trabajos de mantenimiento, incluyendo el uso de equipo de protección y prácticas seguras por parte del equipo.",
+    "sop_relacionado": ""
+   },
+   {
+    "n": 11,
+    "kpi": "Tiempo de reporte/escalamiento de fallas críticas desde su detección",
+    "rol_sop": "Responsable de reporte y escalamiento",
+    "evidencia": "Reportes de fallas críticas y bitácora de escalamiento",
+    "frecuencia": "Inmediata (al detectarse)",
+    "responsabilidad": "Reportar los riesgos, fallas críticas y condiciones inseguras detectadas, escalándolos según su severidad para activar la continuidad operativa y proteger el activo y a las personas.",
+    "sop_relacionado": "CR-0006"
+   },
+   {
+    "n": 12,
+    "kpi": "% de trabajos externos con proveedor evaluado y orden de compra formal",
+    "rol_sop": "Solicitante / Coordinador",
+    "evidencia": "Registro de proveedores, órdenes de compra y actas/recepción de trabajos externos",
+    "frecuencia": "Por evento (según necesidad)",
+    "responsabilidad": "Coordinar los trabajos externos (proveedores/contratistas) cuando aplique, verificando alta y evaluación del proveedor y el respaldo documental (orden de compra) de la contratación.",
+    "sop_relacionado": "FIN-0024; FIN-0023"
+   },
+   {
+    "n": 13,
+    "kpi": "% de inspecciones estructurales ejecutadas vs. programadas",
+    "rol_sop": "Responsable de ejecución",
+    "evidencia": "Reporte de inspección estructural",
+    "frecuencia": "Mensual / según plan",
+    "responsabilidad": "Inspeccionar periódicamente techos, estructuras de madera, casas del árbol, barandas, escaleras, puentes y senderos.",
+    "sop_relacionado": "MANT-0001"
+   },
+   {
+    "n": 14,
+    "kpi": "% de tratamientos de protección ejecutados según plan",
+    "rol_sop": "Responsable de ejecución",
+    "evidencia": "Registro de tratamientos aplicados",
+    "frecuencia": "Según plan",
+    "responsabilidad": "Proteger estructuras y equipos contra humedad, salinidad, comején y plagas mediante tratamientos, pintura y sellado.",
+    "sop_relacionado": "MANT-0001"
+   },
+   {
+    "n": 15,
+    "kpi": "Interrupciones de electricidad que afectan al huésped",
+    "rol_sop": "Responsable de ejecución",
+    "evidencia": "Bitácora de generación eléctrica",
+    "frecuencia": "Diaria / según rutina",
+    "responsabilidad": "Operar y mantener la generación eléctrica del lodge: planta eléctrica, paneles solares, baterías e inversores, según aplique.",
+    "sop_relacionado": "MANT-0002; MANT-0003"
+   },
+   {
+    "n": 16,
+    "kpi": "% de mantenimiento preventivo ejecutado a tiempo",
+    "rol_sop": "Responsable de ejecución",
+    "evidencia": "Órdenes de mantenimiento preventivo",
+    "frecuencia": "Según plan",
+    "responsabilidad": "Programar el mantenimiento de refrigeradores, cámaras de frío, ventiladores y equipo de cocina.",
+    "sop_relacionado": "MANT-0006"
+   },
+   {
+    "n": 17,
+    "kpi": "Número de fallas de sistemas por período",
+    "rol_sop": "Responsable de supervisión",
+    "evidencia": "Checklist de sistemas",
+    "frecuencia": "Semanal",
+    "responsabilidad": "Supervisar redes eléctricas, iluminación, bombas de agua y calentadores, y apoyar el mantenimiento de los equipos de comunicación e internet.",
+    "sop_relacionado": "MANT-0002"
+   },
+   {
+    "n": 18,
+    "kpi": "% de órdenes de trabajo resueltas internamente",
+    "rol_sop": "Responsable",
+    "evidencia": "Orden de trabajo con diagnóstico",
+    "frecuencia": "Por evento",
+    "responsabilidad": "Diagnosticar las fallas y decidir si se reparan internamente o con un técnico externo.",
+    "sop_relacionado": "MANT-0001"
+   },
+   {
+    "n": 19,
+    "kpi": "Número de paros por falta de repuestos",
+    "rol_sop": "Solicitante / Responsable de control",
+    "evidencia": "Listado de stock mínimo, conteos y actas de recepción",
+    "frecuencia": "Mensual",
+    "responsabilidad": "Mantener un stock mínimo de repuestos críticos y de combustible para la planta, solicitar las compras con anticipación y verificar la calidad de lo recibido.",
+    "sop_relacionado": "FIN-0047; FIN-0021; FIN-0049"
+   },
+   {
+    "n": 20,
+    "kpi": "% del equipo capacitado en trabajo seguro",
+    "rol_sop": "Responsable",
+    "evidencia": "Plan diario de tareas, registros de capacitación y evaluaciones",
+    "frecuencia": "Diaria / Mensual",
+    "responsabilidad": "Asignar las tareas diarias al equipo de mantenimiento y jardinería, capacitarlo en trabajo seguro (electricidad, alturas, herramientas y químicos) y evaluar su desempeño.",
+    "sop_relacionado": "Sin SOP en el índice — por asignar"
+   },
+   {
+    "n": 21,
+    "kpi": "% de equipos de emergencia revisados y vigentes",
+    "rol_sop": "Colabora",
+    "evidencia": "Checklist de equipos de emergencia",
+    "frecuencia": "Mensual",
+    "responsabilidad": "Coordinar con Seguridad la revisión de extintores, alarmas, señalización e iluminación de emergencia.",
+    "sop_relacionado": "Sin SOP en el índice — por asignar"
+   },
+   {
+    "n": 22,
+    "kpi": "Consumo de energía, agua y combustible vs. período anterior",
+    "rol_sop": "Responsable",
+    "evidencia": "Reporte de consumos",
+    "frecuencia": "Mensual",
+    "responsabilidad": "Medir y reportar los consumos de energía, agua y combustible, y proponer mejoras de eficiencia.",
+    "sop_relacionado": "Sin SOP en el índice — por asignar"
+   },
+   {
+    "n": 23,
+    "kpi": "% de residuos peligrosos con disposición documentada",
+    "rol_sop": "Responsable",
+    "evidencia": "Registro de disposición de residuos peligrosos",
+    "frecuencia": "Por evento / Mensual",
+    "responsabilidad": "Gestionar correctamente los residuos peligrosos: aceites, baterías y químicos.",
+    "sop_relacionado": "Sin SOP en el índice — por asignar"
+   },
+   {
+    "n": 24,
+    "kpi": "Costo de mantenimiento vs. presupuesto",
+    "rol_sop": "Colabora",
+    "evidencia": "Reporte mensual y propuesta de presupuesto anual",
+    "frecuencia": "Mensual / Anual",
+    "responsabilidad": "Presentar a Gerencia el reporte mensual (trabajos realizados, pendientes, costos y consumos) y proponer el presupuesto anual de mantenimiento y los proyectos de mejora.",
+    "sop_relacionado": "FIN-0006"
+   },
+   {
+    "n": 25,
+    "kpi": "Horas programadas y trabajadas vs. estándar de dotación",
+    "rol_sop": "Responsable",
+    "evidencia": "Rol de turnos comparado con el estándar de dotación",
+    "frecuencia": "Semanal",
+    "responsabilidad": "Administrar la mano de obra (labor management) del equipo de Mantenimiento: construir los roles de turno dentro de los estándares de la guía de dotación (staffing guide), ajustarlos según la ocupación proyectada y justificar las excepciones.",
+    "sop_relacionado": "HR-0010; HR-0006"
+   },
+   {
+    "n": 26,
+    "kpi": "Horas extra como % de las horas totales del departamento",
+    "rol_sop": "Responsable",
+    "evidencia": "Reporte semanal de horas extra por colaborador",
+    "frecuencia": "Semanal",
+    "responsabilidad": "Controlar las horas extra del equipo de Mantenimiento: revisar semanalmente las horas trabajadas contra las programadas, prevenir las horas extra evitables redistribuyendo turnos y reportar las variaciones a Recursos Humanos y Planilla.",
+    "sop_relacionado": "HR-0006"
+   },
+   {
+    "n": 27,
+    "kpi": "% de horas extra con autorización previa",
+    "rol_sop": "Aprobador",
+    "evidencia": "Autorización de horas extra firmada antes de trabajarlas",
+    "frecuencia": "Por evento",
+    "responsabilidad": "Aprobar previamente y por escrito las horas extra de su equipo, verificando que sean necesarias para la operación y que estén dentro del presupuesto laboral y de los límites legales; no se pagan horas extra sin autorización.",
+    "sop_relacionado": "HR-0006"
+   },
+   {
+    "n": 28,
+    "kpi": "Cumplimiento del presupuesto departamental (gasto real vs. presupuesto)",
+    "rol_sop": "Responsable (explica variaciones)",
+    "evidencia": "Reporte mensual de presupuesto vs. real con explicación de variaciones",
+    "frecuencia": "Mensual",
+    "responsabilidad": "Llevar el control mensual del presupuesto de su departamento y de su cumplimiento, explicando las variaciones y ajustando el gasto y la dotación del mes siguiente según la tendencia de ocupación proyectada.",
+    "sop_relacionado": "FIN-0006; SM-0010"
+   },
+   {
+    "n": 29,
+    "kpi": "Número de gastos no presupuestados sin aprobación previa",
+    "rol_sop": "Responsable",
+    "evidencia": "Análisis de necesidades operativas vs. presupuesto disponible",
+    "frecuencia": "Mensual",
+    "responsabilidad": "Revisar las necesidades operativas de recursos (personal, insumos y equipo) frente a los fondos presupuestados, y presentar a Gerencia las brechas con alternativas antes de comprometer el gasto.",
+    "sop_relacionado": "FIN-0006; HR-0010"
+   }
+  ],
+  "competencias_conductuales": [
+   "Liderazgo y coordinación de equipo",
+   "Priorización y toma de decisiones operativas",
+   "Comunicación y coordinación interdepartamental (Housekeeping, Front Desk)",
+   "Orientación a la seguridad y a la continuidad del servicio",
+   "Orden y disciplina de registro/documentación",
+   "Resolución de problemas con recursos limitados",
+   "Planificación preventiva: se anticipa a las fallas",
+   "Responsabilidad y disponibilidad ante emergencias",
+   "Trabajo discreto y ordenado en áreas de huéspedes"
+  ]
+ }
+}
