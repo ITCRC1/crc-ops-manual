@@ -235,6 +235,9 @@ async def _documento(db: AsyncSession, desc_id: uuid.UUID, actual: UsuarioActual
             cadena.append(p)
             cur = p.reporta_a_id
         superior = next((p for p in cadena if p.codigo == "JD-007"), cadena[0] if cadena else None)
+        # El Director General no firma los descriptores: si el segundo nivel sería él, no hay fila.
+        if superior and superior.codigo == "JD-001":
+            superior = None
     meta = {
         "superior_titulo": superior.titulo if superior else None,
         "codigo": d.codigo, "titulo": d.titulo, "estado": d.estado.value, "version": d.version_actual,
