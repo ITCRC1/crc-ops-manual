@@ -131,6 +131,25 @@ export function DescriptorSmartView({ smart }: { smart: JdSmart }) {
       )}
 
       <div>
+        {(tiene(smart.reporta_a) || tiene(smart.supervisa)) && (
+          <Seccion n="5." titulo="Línea de reporte">
+            <div className="grid gap-3 sm:grid-cols-2">
+              {tiene(smart.reporta_a) && (
+                <div>
+                  <p className="mb-1 text-xs font-semibold text-carbon-suave">Reporta a</p>
+                  <Texto valor={smart.reporta_a} />
+                </div>
+              )}
+              {tiene(smart.supervisa) && (
+                <div>
+                  <p className="mb-1 text-xs font-semibold text-carbon-suave">Supervisa</p>
+                  <Vinetas items={smart.supervisa} />
+                </div>
+              )}
+            </div>
+          </Seccion>
+        )}
+
         {tiene(smart.resumen_puesto) && (
           <Seccion n="6." titulo="Resumen del puesto">
             <Texto valor={smart.resumen_puesto} />
