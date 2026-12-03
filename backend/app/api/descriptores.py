@@ -221,23 +221,14 @@ async def _documento(db: AsyncSession, desc_id: uuid.UUID, actual: UsuarioActual
     jefe = (
         await db.execute(select(DescriptorPuestoMaster).where(DescriptorPuestoMaster.id == d.reporta_a_id))
     ).scalar_one_or_none() if d.reporta_a_id else None
-    # Segundo nivel de aprobación. Si el Gerente de Operaciones (JD-007) está por encima del
-    # jefe inmediato en la cadena de mando, aprueba él (todo el personal del hotel); si no, el
-    # jefe del jefe inmediato (p. ej. el Gerente Residente lo aprueba el Director de Operaciones).
-    superior = None
-    if jefe and jefe.reporta_a_id:
-        cadena, cur, vistos = [], jefe.reporta_a_id, set()
-        while cur and cur not in vistos and len(cadena) < 10:
-            vistos.add(cur)
-            p = (await db.execute(select(DescriptorPuestoMaster).where(DescriptorPuestoMaster.id == cur))).scalar_one_or_none()
-            if not p:
-                break
-            cadena.append(p)
-            cur = p.reporta_a_id
-        superior = next((p for p in cadena if p.codigo == "JD-007"), cadena[0] if cadena else None)
-        # El Director General no firma los descriptores: si el segundo nivel sería él, no hay fila.
-        if superior and superior.codigo == "JD-001":
-            superior = None
+    # Segundo nivel de aprobación: el siguiente en la línea de mando, es decir el jefe del jefe
+    # inmediato (línea → supervisor → Gerente Residente → Gerente de Operaciones).
+    superior = (
+        await db.execute(select(DescriptorPuestoMaster).where(DescriptorPuestoMaster.id == jefe.reporta_a_id))
+    ).scalar_one_or_none() if jefe and jefe.reporta_a_id else None
+    # El Director General no firma los descriptores: si el segundo nivel sería él, no hay fila.
+    if superior and superior.codigo == "JD-001":
+        superior = None
     meta = {
         "superior_titulo": superior.titulo if superior else None,
         "codigo": d.codigo, "titulo": d.titulo, "estado": d.estado.value, "version": d.version_actual,
