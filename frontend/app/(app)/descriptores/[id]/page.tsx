@@ -10,7 +10,7 @@ import { DescriptorSmartView } from "@/components/DescriptorSmartView";
 import { EstadoBadge } from "@/components/EstadoBadge";
 import { Button, Campo, Card, CargandoBloque, Chip, EstadoError, Vacio } from "@/components/ui";
 import { useToast } from "@/components/toast";
-import { ApiError } from "@/lib/api";
+import { ApiError, apiDownload, guardarBlob } from "@/lib/api";
 import { tieneRol, useAuth } from "@/lib/auth";
 import { categoriaLabel } from "@/lib/categorias";
 import { useDescriptor, useEliminarDescriptor } from "@/lib/hooks";
@@ -43,6 +43,22 @@ export default function DescriptorDetallePage() {
   const [editando, setEditando] = useState(false);
   const [editandoSmart, setEditandoSmart] = useState(false);
   const [verBase, setVerBase] = useState(false);
+  const [descargando, setDescargando] = useState<"pdf" | "docx" | null>(null);
+
+  // Descarga en PDF o Word, con la misma estructura (encabezado centrado, secciones
+  // numeradas, tablas y espacio para firmas). Visible para cualquier usuario.
+  async function descargar(formato: "pdf" | "docx") {
+    if (!d) return;
+    setDescargando(formato);
+    try {
+      const { blob, filename } = await apiDownload(`/api/descriptores/${d.id}/export.${formato}`);
+      guardarBlob(blob, filename.endsWith(formato) ? filename : `${d.codigo}.${formato}`);
+    } catch (e) {
+      notify(`No se pudo generar el documento: ${(e as Error)?.message ?? "error"}`, "error");
+    } finally {
+      setDescargando(null);
+    }
+  }
 
   const puedeGestionar = tieneRol(user, "editor_corporativo", "super_admin");
   const puedeEditar = puedeGestionar && !!d && EDITABLES.has(d.estado);
@@ -81,8 +97,18 @@ export default function DescriptorDetallePage() {
             <Chip>v{d.version_actual}</Chip>
             <Chip>{categoriaLabel(d.categoria, d.nivel_jerarquico)}</Chip>
             {d.departamento_codigo && <Chip>Depto. {d.departamento_codigo}</Chip>}
-            {puedeEditar && !editando && !editandoSmart && (
+            {!editando && !editandoSmart && (
               <div className="ml-auto flex gap-2">
+                <Button variant="secondary" onClick={() => descargar("pdf")} disabled={descargando !== null}>
+                  {descargando === "pdf" ? "Generando…" : "Descargar PDF"}
+                </Button>
+                <Button variant="secondary" onClick={() => descargar("docx")} disabled={descargando !== null}>
+                  {descargando === "docx" ? "Generando…" : "Descargar Word"}
+                </Button>
+              </div>
+            )}
+            {puedeEditar && !editando && !editandoSmart && (
+              <div className="flex gap-2">
                 <Button onClick={() => setEditandoSmart(true)}>
                   {d.smart ? "Editar SMART" : "Crear capa SMART"}
                 </Button>

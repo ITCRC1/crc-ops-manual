@@ -3,7 +3,7 @@
 
 import uuid
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response, status
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -208,6 +208,65 @@ async def obtener_descriptor(
 ) -> DescriptorDetalle:
     d = await _get_activo(db, desc_id)
     return await _detalle(db, d)
+
+
+async def _documento(db: AsyncSession, desc_id: uuid.UUID, actual: UsuarioActual) -> tuple[dict, dict]:
+    """Datos y encabezado para descargar el descriptor en Word o PDF."""
+    from app.core.config import get_settings
+
+    d = await _get_activo(db, desc_id)
+    depto = (
+        await db.execute(select(Departamento).where(Departamento.id == d.departamento_id))
+    ).scalar_one_or_none() if d.departamento_id else None
+    jefe = (
+        await db.execute(select(DescriptorPuestoMaster).where(DescriptorPuestoMaster.id == d.reporta_a_id))
+    ).scalar_one_or_none() if d.reporta_a_id else None
+    meta = {
+        "codigo": d.codigo, "titulo": d.titulo, "estado": d.estado.value, "version": d.version_actual,
+        "departamento": depto.nombre if depto else None,
+        "reporta_a": f"{jefe.codigo} — {jefe.titulo}" if jefe else None,
+        "jefe_titulo": jefe.titulo if jefe else None,
+        "generado_por": actual.usuario.nombre,
+        "url": f"{get_settings().frontend_url.rstrip('/')}/descriptores/{d.id}",
+    }
+    datos = {
+        "proposito": d.proposito, "responsabilidades": d.responsabilidades,
+        "nivel_autoridad": d.nivel_autoridad, "kpis": d.kpis, "requisitos": d.requisitos, "smart": d.smart,
+    }
+    return datos, meta
+
+
+@router.get("/{desc_id}/export.pdf")
+async def exportar_descriptor_pdf(
+    desc_id: uuid.UUID, db: AsyncSession = Depends(get_db),
+    actual: UsuarioActual = Depends(get_current_user),
+) -> Response:
+    """Descriptor en PDF (versión vigente, con capa SMART si existe). No es el documento
+    controlado: si no está firmado lleva un aviso de borrador."""
+    from app.export.descriptor_documento import generar_pdf
+
+    datos, meta = await _documento(db, desc_id, actual)
+    return Response(
+        content=generar_pdf(datos, meta), media_type="application/pdf",
+        headers={"Content-Disposition": f'attachment; filename="{meta["codigo"]}.pdf"'},
+    )
+
+
+@router.get("/{desc_id}/export.docx")
+async def exportar_descriptor_docx(
+    desc_id: uuid.UUID, db: AsyncSession = Depends(get_db),
+    actual: UsuarioActual = Depends(get_current_user),
+) -> Response:
+    """Descriptor en Word, con la misma estructura que el PDF, para editarlo fuera de la
+    plataforma."""
+    from app.export.descriptor_documento import generar_docx
+
+    datos, meta = await _documento(db, desc_id, actual)
+    return Response(
+        content=generar_docx(datos, meta),
+        media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        headers={"Content-Disposition": f'attachment; filename="{meta["codigo"]}.docx"'},
+    )
 
 
 @router.put("/{desc_id}", response_model=DescriptorDetalle)
