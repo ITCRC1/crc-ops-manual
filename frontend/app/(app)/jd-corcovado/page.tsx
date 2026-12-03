@@ -25,7 +25,8 @@ const TANDA: { codigo: string; colaborador: string }[] = [
 // Los descriptores caben en una sola página del listado (máximo que acepta la API).
 const LIMIT = 200;
 
-const esPendiente = (v?: string) => !v || /pendiente/i.test(v);
+// Una meta cuenta como faltante si está vacía, "pendiente de confirmar" o "por definir".
+const esPendiente = (v?: string) => !v || /pendiente|por definir/i.test(v);
 
 export default function JdCorcovadoPage() {
   const router = useRouter();
