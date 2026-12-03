@@ -39,3 +39,25 @@ def test_documento_con_capa_smart():
     doc = Document(io.BytesIO(generar_docx({"smart": smart}, meta)))
     assert any(p.text == "JD-099 — Supervisor de Alimentos y Bebidas (Restaurante)" for p in doc.paragraphs)
     assert any("& <costos>" in c.text for t in doc.tables for r in t.rows for c in r.cells)
+
+
+def test_sop_en_pdf_y_word():
+    """Un SOP con capa SMART y uno sin ella salen en ambos formatos."""
+    from docx import Document
+
+    from app.export.sop_documento import generar_docx_sop, generar_pdf_sop
+
+    smart = {
+        "resumen_ejecutivo": "Resumen.", "objetivo": "Objetivo.", "alcance": "Alcance.",
+        "definiciones": [{"termino": "PMS", "definicion": "Sistema"}],
+        "raci": [{"actividad": "Recibir", "responsible": "Supervisor", "accountable": "Gerente", "consulted": "", "informed": ""}],
+        "procedimiento": [{"paso": 1, "nombre": "Recepción", "accion": "Recibir al colaborador", "responsable": "Supervisor", "evidencia": "Checklist", "control": "Firma"}],
+        "sistemas": ["OPERA"], "kpis": [{"indicador": "% de ingresos", "meta": "100%"}], "riesgos_mitigados": ["Riesgo"],
+        "pendiente_confirmar": ["Algo"], "control_versiones": [{"version": "V1.0", "fecha": "2026-12-03", "cambios": "Inicial"}],
+    }
+    meta = {"codigo": "HR-0001", "titulo": "Inducción de Personal", "tipo": "sop", "estado": "borrador", "url": "https://x"}
+    for datos in ({"smart": smart}, {"proposito": "P", "procedimiento": {"secciones": ["Paso"]}, "smart": None}):
+        assert generar_pdf_sop(datos, meta)[:5] == b"%PDF-"
+        doc = Document(io.BytesIO(generar_docx_sop(datos, meta)))
+        textos = [p.text for p in doc.paragraphs]
+        assert "PROCEDIMIENTO OPERATIVO ESTÁNDAR (SOP)" in textos and "HR-0001 — Inducción de Personal" in textos

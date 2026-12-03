@@ -64,18 +64,20 @@ export default function SopDetallePage() {
   const [editando, setEditando] = useState(false);
   const [editandoSmart, setEditandoSmart] = useState(abrirSmartNuevo);
   const [verBase, setVerBase] = useState(false);
-  const [descargando, setDescargando] = useState(false);
+  const [descargando, setDescargando] = useState<"pdf" | "docx" | null>(null);
 
-  async function descargarPdf() {
+  // Descarga en PDF o Word, con la misma estructura (encabezado centrado, secciones
+  // numeradas, tablas y espacio para firmas).
+  async function descargar(formato: "pdf" | "docx") {
     if (!sop) return;
-    setDescargando(true);
+    setDescargando(formato);
     try {
-      const { blob, filename } = await apiDownload(`/api/sops/${sop.id}/export.pdf`);
-      guardarBlob(blob, filename);
+      const { blob, filename } = await apiDownload(`/api/sops/${sop.id}/export.${formato}`);
+      guardarBlob(blob, filename.endsWith(formato) ? filename : `${sop.codigo}.${formato}`);
     } catch (e) {
-      alert(`No se pudo generar el PDF: ${(e as Error)?.message ?? "error"}`);
+      alert(`No se pudo generar el documento: ${(e as Error)?.message ?? "error"}`);
     } finally {
-      setDescargando(false);
+      setDescargando(null);
     }
   }
 
@@ -135,8 +137,11 @@ export default function SopDetallePage() {
               <div className="ml-auto flex gap-2">
                 {/* Visible para cualquier usuario: PDF de la versión actual para compartir
                     (WhatsApp, correo) y pedir validación en la plataforma. */}
-                <Button variant="secondary" onClick={descargarPdf} disabled={descargando}>
-                  {descargando ? "Generando…" : "Descargar PDF"}
+                <Button variant="secondary" onClick={() => descargar("pdf")} disabled={descargando !== null}>
+                  {descargando === "pdf" ? "Generando…" : "Descargar PDF"}
+                </Button>
+                <Button variant="secondary" onClick={() => descargar("docx")} disabled={descargando !== null}>
+                  {descargando === "docx" ? "Generando…" : "Descargar Word"}
                 </Button>
                 {puedeEditarSmart && (
                   <Button onClick={() => setEditandoSmart(true)}>

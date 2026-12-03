@@ -401,18 +401,8 @@ async def obtener_sop(
     return await _detalle(db, sop, area.codigo)
 
 
-@router.get("/{sop_id}/export.pdf")
-async def exportar_sop_pdf(
-    sop_id: uuid.UUID,
-    db: AsyncSession = Depends(get_db),
-    actual: UsuarioActual = Depends(get_current_user),
-) -> Response:
-    """PDF de la versión vigente del SOP (incluye la capa SMART si existe), para compartir
-    por fuera —p. ej. WhatsApp— y pedir validación en la plataforma. NO es el documento
-    controlado: si el SOP no está firmado, el PDF lleva un sello de BORRADOR y un enlace a
-    la ficha. Cualquier usuario autenticado puede descargarlo."""
-    from app.firma.pdf import generar_pdf_sop
-
+async def _documento_sop(db: AsyncSession, sop_id: uuid.UUID, actual: UsuarioActual) -> tuple[dict, dict]:
+    """Datos y encabezado para descargar el SOP en Word o PDF."""
     sop = await _get_activo(db, sop_id)
     area = (await db.execute(select(Area).where(Area.id == sop.area_id))).scalar_one()
     dueno = (
@@ -420,13 +410,12 @@ async def exportar_sop_pdf(
     ).scalar_one_or_none() if sop.departamento_id else None
     afectados = await _departamentos_afectados(db, sop.id)
     settings = get_settings()
-
     meta = {
-        "codigo": sop.codigo, "nombre": sop.nombre,
+        "codigo": sop.codigo, "titulo": sop.nombre, "tipo": sop.tipo.value,
         "estado": sop.estado.value, "version": sop.version_actual,
         "area": area.codigo,
-        "departamento": f"{dueno.codigo} — {dueno.nombre}" if dueno else "—",
-        "afectados": [f"{d.codigo}" for d in afectados],
+        "departamento": dueno.nombre if dueno else None,
+        "afectados": [d.nombre for d in afectados],
         "generado_por": actual.usuario.nombre,
         "url": f"{settings.frontend_url.rstrip('/')}/biblioteca/{sop.id}",
     }
@@ -437,10 +426,41 @@ async def exportar_sop_pdf(
         "frecuencia_revision": sop.frecuencia_revision.value if sop.frecuencia_revision else None,
         "smart": sop.smart,
     }
-    pdf = generar_pdf_sop(datos, meta)
+    return datos, meta
+
+
+@router.get("/{sop_id}/export.pdf")
+async def exportar_sop_pdf(
+    sop_id: uuid.UUID,
+    db: AsyncSession = Depends(get_db),
+    actual: UsuarioActual = Depends(get_current_user),
+) -> Response:
+    """PDF de la versión vigente del SOP (incluye la capa SMART si existe), para compartir
+    y pedir validación. NO es el documento controlado: si el SOP no está firmado, lleva un
+    aviso de BORRADOR y un enlace a la ficha. Cualquier usuario autenticado puede descargarlo."""
+    from app.export.sop_documento import generar_pdf_sop
+
+    datos, meta = await _documento_sop(db, sop_id, actual)
     return Response(
-        content=pdf, media_type="application/pdf",
-        headers={"Content-Disposition": f'attachment; filename="{sop.codigo}.pdf"'},
+        content=generar_pdf_sop(datos, meta), media_type="application/pdf",
+        headers={"Content-Disposition": f'attachment; filename="{meta["codigo"]}.pdf"'},
+    )
+
+
+@router.get("/{sop_id}/export.docx")
+async def exportar_sop_docx(
+    sop_id: uuid.UUID,
+    db: AsyncSession = Depends(get_db),
+    actual: UsuarioActual = Depends(get_current_user),
+) -> Response:
+    """SOP en Word, con la misma estructura que el PDF, para editarlo fuera de la plataforma."""
+    from app.export.sop_documento import generar_docx_sop
+
+    datos, meta = await _documento_sop(db, sop_id, actual)
+    return Response(
+        content=generar_docx_sop(datos, meta),
+        media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        headers={"Content-Disposition": f'attachment; filename="{meta["codigo"]}.docx"'},
     )
 
 

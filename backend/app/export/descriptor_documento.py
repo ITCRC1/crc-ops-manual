@@ -79,7 +79,7 @@ def construir_bloques(d: dict, meta: dict) -> list[tuple]:
             sec("Indicadores de desempeño"); B.append(("vinetas", _lista(d["kpis"])))
         if _txt(d.get("requisitos")):
             sec("Requisitos"); B.append(("parrafo", _txt(d["requisitos"])))
-        B.append(("firmas", meta.get("jefe_titulo") or "Jefe inmediato"))
+        B.append(("firmas", _roles_descriptor(meta)))
         return B
 
     if _txt(s.get("resumen_ejecutivo")):
@@ -169,17 +169,26 @@ def construir_bloques(d: dict, meta: dict) -> list[tuple]:
         B.append(("tabla", ["Versión", "Fecha", "Preparado por", "Cambios"],
                   [[_txt(v.get("version")), _txt(v.get("fecha")), _txt(v.get("preparado_por")), _txt(v.get("cambios"))] for v in CV],
                   [1.1, 1.5, 2.4, 6.8]))
-    B.append(("firmas", meta.get("jefe_titulo") or "Jefe inmediato"))
+    B.append(("firmas", _roles_descriptor(meta)))
     return B
 
 
+def _roles_descriptor(meta: dict) -> list[str]:
+    return ["Colaborador que ocupa el puesto", f"Jefe inmediato ({meta.get('jefe_titulo') or 'por definir'})", "Recursos Humanos"]
+
+
 def _pie(meta: dict) -> str:
-    return f"{meta['codigo']} — {meta['titulo']} · {ORG} · Generado el {datetime.now().strftime('%d/%m/%Y %H:%M')}"
+    # Corto a propósito: con títulos largos de SOP el pie no debe desbordar la página.
+    return f"{meta['codigo']} · {ORG} · Generado el {datetime.now().strftime('%d/%m/%Y %H:%M')}"
 
 
 # --------------------------------------------------------------------------- PDF
 
 def generar_pdf(d: dict, meta: dict) -> bytes:
+    return render_pdf(construir_bloques(d, meta), meta)
+
+
+def render_pdf(bloques: list[tuple], meta: dict) -> bytes:
     from reportlab.lib import colors
     from reportlab.lib.enums import TA_CENTER
     from reportlab.lib.pagesizes import letter
@@ -220,7 +229,7 @@ def generar_pdf(d: dict, meta: dict) -> bytes:
         return t
 
     el = []
-    for b in construir_bloques(d, meta):
+    for b in bloques:
         k = b[0]
         if k == "encabezado":
             el += [P(b[1], "org"), P(b[2], "sub")]
@@ -251,11 +260,10 @@ def generar_pdf(d: dict, meta: dict) -> bytes:
             el.append(tabla(b[1], b[2], b[3]))
         elif k == "firmas":
             V = " "  # celda en blanco para firmar (sin guion)
-            filas = [["Rol", "Nombre", "Firma", "Fecha"], ["Colaborador que ocupa el puesto", V, V, V],
-                     [f"Jefe inmediato ({b[1]})", V, V, V], ["Recursos Humanos", V, V, V]]
+            filas = [["Rol", "Nombre", "Firma", "Fecha"]] + [[rol, V, V, V] for rol in b[1]]
             t = tabla(filas[0], filas[1:], [3.6, 3.2, 2.8, 1.6])
             t.setStyle(TableStyle([("TOPPADDING", (0, 1), (-1, -1), 14), ("BOTTOMPADDING", (0, 1), (-1, -1), 14)]))
-            el.append(KeepTogether([P("Aprobación y recibido", "sec"), t]))
+            el.append(KeepTogether([P(meta.get("titulo_firmas", "Aprobación y recibido"), "sec"), t]))
 
     def pagina(canvas, doc):
         canvas.saveState()
@@ -274,6 +282,10 @@ def generar_pdf(d: dict, meta: dict) -> bytes:
 # --------------------------------------------------------------------------- Word
 
 def generar_docx(d: dict, meta: dict) -> bytes:
+    return render_docx(construir_bloques(d, meta), meta)
+
+
+def render_docx(bloques: list[tuple], meta: dict) -> bytes:
     from docx import Document
     from docx.enum.table import WD_TABLE_ALIGNMENT
     from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -358,6 +370,8 @@ def generar_docx(d: dict, meta: dict) -> bytes:
         for i, x in enumerate(cols):
             texto_celda(t.rows[0].cells[i], x, negrita=True, blanco=True)
             sombrear(t.rows[0].cells[i], PETROL)
+            # El encabezado no queda solo al pie de una página: va con la primera fila.
+            t.rows[0].cells[i].paragraphs[0].paragraph_format.keep_with_next = True
         repetir_encabezado(t.rows[0])
         for j, f in enumerate(filas):
             celdas = t.add_row().cells
@@ -374,7 +388,7 @@ def generar_docx(d: dict, meta: dict) -> bytes:
         doc.add_paragraph().paragraph_format.space_after = Pt(2)
         return t
 
-    for b in construir_bloques(d, meta):
+    for b in bloques:
         k = b[0]
         if k == "encabezado":
             parrafo(b[1], 11, True, PETROL_OSCURO, True, despues=0)
@@ -417,10 +431,8 @@ def generar_docx(d: dict, meta: dict) -> bytes:
         elif k == "tabla":
             tabla(b[1], b[2], b[3])
         elif k == "firmas":
-            doc.add_heading("Aprobación y recibido", level=1)
-            tabla(["Rol", "Nombre", "Firma", "Fecha"],
-                  [["Colaborador que ocupa el puesto", " ", " ", " "], [f"Jefe inmediato ({b[1]})", " ", " ", " "],
-                   ["Recursos Humanos", " ", " ", " "]],
+            doc.add_heading(meta.get("titulo_firmas", "Aprobación y recibido"), level=1)
+            tabla(["Rol", "Nombre", "Firma", "Fecha"], [[rol, " ", " ", " "] for rol in b[1]],
                   [3.6, 3.2, 2.8, 1.6], alto=Cm(1.2))
 
     # Pie de página centrado con número de página.
