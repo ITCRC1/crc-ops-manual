@@ -11,10 +11,19 @@ import type { Tokens } from "./types";
 // → SSO roto en silencio. Así no hace falta CORS ni credentials:include.
 const BASE = "";
 
-// Sesión SSO vencida/ausente: el backend responde 401 tras el proxy. Mandamos el navegador al
-// portal para refrescar y volver. Solo en cliente (no en SSR).
+// Espejo de AUTH_HABILITADA (se repite acá para no importar auth.tsx: ciclo de imports).
+const LOGIN_PROPIO = process.env.NEXT_PUBLIC_AUTH_HABILITADA !== "false";
+
+// Sesión vencida/ausente: el backend responde 401 tras el proxy. Con login propio se manda a
+// /login (desde ahí también se puede entrar por el portal); con el login apagado, al portal
+// para refrescar la cookie SSO y volver. Solo en cliente (no en SSR).
 function redirigirAlPortalSso(): void {
   if (typeof window === "undefined") return;
+  if (LOGIN_PROPIO) {
+    if (!["/login", "/invitacion"].includes(window.location.pathname))
+      window.location.href = "/login";
+    return;
+  }
   const next = encodeURIComponent(window.location.href);
   window.location.href = `https://apps.thecostaricacollection.com/api/sso/refresh?next=${next}`;
 }

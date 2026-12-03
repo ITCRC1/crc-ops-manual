@@ -7,8 +7,13 @@ import { NextRequest, NextResponse } from "next/server";
 const PORTAL_REFRESH = "https://apps.thecostaricacollection.com/api/sso/refresh";
 const COOKIE_NAME = "crc_sso";
 
+// Con login propio (AUTH_HABILITADA, por defecto) la app ya no obliga a pasar por el portal:
+// sin cookie la página carga y el cliente manda a /login (o a /invitacion si trae un link de
+// acceso). Solo con el login apagado (`false`) el portal sigue siendo la única puerta.
+const LOGIN_PROPIO = process.env.NEXT_PUBLIC_AUTH_HABILITADA !== "false";
+
 export function middleware(req: NextRequest) {
-  if (req.cookies.has(COOKIE_NAME)) return NextResponse.next();
+  if (LOGIN_PROPIO || req.cookies.has(COOKIE_NAME)) return NextResponse.next();
 
   // URL pública real a la que volver (respeta el host/proto de detrás del proxy de Railway).
   const host =

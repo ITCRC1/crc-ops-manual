@@ -60,6 +60,9 @@ class Settings(BaseSettings):
     # plataforma"). Override por env FRONTEND_URL si cambia el dominio.
     frontend_url: str = "https://crc-ops-manual-web.vercel.app"
 
+    # Vigencia del link de invitación de acceso (el usuario define su contraseña al abrirlo).
+    invitacion_vigencia_dias: int = 7
+
     nivel_minimo_firmante: int = 3
 
     # Almacenamiento de los PDF firmados (documentos controlados). En producción

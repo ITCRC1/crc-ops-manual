@@ -7,6 +7,12 @@ import { Button, Card, Input } from "@/components/ui";
 import { ApiError } from "@/lib/api";
 import { AUTH_HABILITADA, useAuth } from "@/lib/auth";
 
+// Quien ya tiene cuenta en el portal corporativo puede seguir entrando por ahí: el portal
+// refresca la cookie SSO y devuelve a esta app.
+const PORTAL_SSO =
+  "https://apps.thecostaricacollection.com/api/sso/refresh?next=" +
+  encodeURIComponent("https://ops.thecostaricacollection.com/");
+
 export default function LoginPage() {
   const { user, loading, login } = useAuth();
   const router = useRouter();
@@ -89,6 +95,15 @@ export default function LoginPage() {
               {enviando ? "Ingresando…" : "Ingresar"}
             </Button>
           </form>
+          <p className="mt-4 text-center text-xs text-carbon-suave">
+            ¿Primera vez o olvidaste tu clave? Pedile al administrador tu{" "}
+            <b>link de acceso</b>.
+          </p>
+          <p className="mt-2 text-center text-xs">
+            <a href={PORTAL_SSO} className="text-petrol-oscuro hover:underline">
+              Entrar con el portal corporativo
+            </a>
+          </p>
         </Card>
       </div>
     </main>

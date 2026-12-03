@@ -15,7 +15,7 @@ import {
   Select,
 } from "@/components/ui";
 import { useToast } from "@/components/toast";
-import { ApiError } from "@/lib/api";
+import { api, ApiError } from "@/lib/api";
 import { ROL_LABEL, tieneRol, useAuth } from "@/lib/auth";
 import { useActualizarUsuario, useCrearUsuario, usePropiedades, useUsuarios } from "@/lib/hooks";
 
@@ -56,6 +56,36 @@ export default function UsuariosPage() {
   const [eRol, setERol] = useState("lector");
   const [eActivo, setEActivo] = useState(true);
   const [ePropiedad, setEPropiedad] = useState("");
+
+  // Link de acceso recién generado (se muestra una sola vez: en la base queda solo su hash).
+  const [link, setLink] = useState<{ nombre: string; url: string; expira: string } | null>(null);
+  const [generando, setGenerando] = useState<string | null>(null);
+
+  async function generarLink(u: { id: string; nombre: string }) {
+    setGenerando(u.id);
+    try {
+      const r = await api<{ token: string; expira_en: string }>(
+        `/api/usuarios/${u.id}/invitacion`,
+        { method: "POST" },
+      );
+      const url = `${window.location.origin}/invitacion?token=${encodeURIComponent(r.token)}`;
+      setLink({
+        nombre: u.nombre,
+        url,
+        expira: new Date(r.expira_en).toLocaleDateString("es-CR"),
+      });
+      try {
+        await navigator.clipboard.writeText(url);
+        notify(`Link de acceso de ${u.nombre} copiado.`);
+      } catch {
+        notify(`Link de acceso de ${u.nombre} generado. Copialo del recuadro.`);
+      }
+    } catch (err) {
+      notify(err instanceof ApiError ? err.detail : "No se pudo generar el link.", "error");
+    } finally {
+      setGenerando(null);
+    }
+  }
 
   function abrirEdicion(u: {
     id: string;
@@ -98,17 +128,23 @@ export default function UsuariosPage() {
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!nombre.trim() || !email.trim() || password.length < 8)
-      return notify("Nombre, correo y contraseña (mín. 8) son obligatorios.", "error");
+    if (!nombre.trim() || !email.trim())
+      return notify("Nombre y correo son obligatorios.", "error");
+    if (password && password.length < 8)
+      return notify("La contraseña, si la definís, debe tener al menos 8 caracteres.", "error");
     try {
       await crear.mutateAsync({
         nombre: nombre.trim(),
         email: email.trim(),
-        password,
+        ...(password ? { password } : {}),
         nivel_jerarquico: nivel,
         roles: [{ rol, propiedad_id: propiedad || null }],
       });
-      notify(`Usuario ${email.trim()} creado.`);
+      notify(
+        password
+          ? `Usuario ${email.trim()} creado.`
+          : `Usuario ${email.trim()} creado. Generale su link de acceso en la lista.`,
+      );
       setNombre("");
       setEmail("");
       setPassword("");
@@ -139,8 +175,14 @@ export default function UsuariosPage() {
             <Input id="e" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
           </div>
           <div>
-            <Etiqueta htmlFor="p">Contraseña * (mín. 8)</Etiqueta>
-            <Input id="p" type="text" value={password} onChange={(e) => setPassword(e.target.value)} />
+            <Etiqueta htmlFor="p">Contraseña (opcional)</Etiqueta>
+            <Input
+              id="p"
+              type="text"
+              placeholder="Vacío = entra con link de acceso"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
           </div>
           <div>
             <Etiqueta htmlFor="niv">Nivel jerárquico</Etiqueta>
@@ -180,6 +222,34 @@ export default function UsuariosPage() {
           </div>
         </form>
       </Card>
+
+      {link && (
+        <Card className="mb-6 border-firmado/40 p-4">
+          <p className="text-sm font-medium text-carbon">Link de acceso de {link.nombre}</p>
+          <p className="mt-1 text-xs text-carbon-suave">
+            Enviáselo solo a esa persona. Es de un solo uso, vence el {link.expira} y no se
+            vuelve a mostrar; si se pierde, generá otro.
+          </p>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <Input readOnly value={link.url} onFocus={(e) => e.currentTarget.select()} className="flex-1" />
+            <Button
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(link.url);
+                  notify("Link copiado.");
+                } catch {
+                  notify("No se pudo copiar; seleccioná el texto y copialo a mano.", "error");
+                }
+              }}
+            >
+              Copiar
+            </Button>
+            <Button variant="secondary" onClick={() => setLink(null)}>
+              Cerrar
+            </Button>
+          </div>
+        </Card>
+      )}
 
       {isLoading ? (
         <CargandoBloque />
@@ -281,12 +351,23 @@ export default function UsuariosPage() {
                             </Button>
                           </div>
                         ) : (
-                          <button
-                            onClick={() => abrirEdicion(u)}
-                            className="text-xs text-petrol-oscuro hover:underline"
-                          >
-                            Editar
-                          </button>
+                          <div className="flex justify-end gap-3 whitespace-nowrap">
+                            {u.activo && (
+                              <button
+                                onClick={() => generarLink(u)}
+                                disabled={generando === u.id}
+                                className="text-xs text-petrol-oscuro hover:underline disabled:opacity-50"
+                              >
+                                {generando === u.id ? "Generando…" : "Link de acceso"}
+                              </button>
+                            )}
+                            <button
+                              onClick={() => abrirEdicion(u)}
+                              className="text-xs text-petrol-oscuro hover:underline"
+                            >
+                              Editar
+                            </button>
+                          </div>
                         )}
                       </td>
                     </tr>

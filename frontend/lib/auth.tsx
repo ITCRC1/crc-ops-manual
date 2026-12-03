@@ -11,6 +11,7 @@ interface AuthContextValue {
   user: Me | null;
   loading: boolean;
   login: (email: string, password: string) => Promise<void>;
+  entrarConInvitacion: (token: string, password: string) => Promise<void>;
   logout: () => void;
 }
 
@@ -29,7 +30,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     let vivo = true;
     (async () => {
       if (AUTH_HABILITADA && !getAccess()) {
-        setLoading(false);
+        // Sin sesión propia todavía puede haber sesión del portal (cookie `crc_sso`): se
+        // prueba /me a secas, sin el manejo de 401 de `api` (que redirige a /login).
+        try {
+          const res = await fetch("/api/auth/me");
+          if (res.ok && vivo) setUser((await res.json()) as Me);
+        } catch {
+          // sin red o sin sesión: queda deslogueado y el layout manda a /login
+        } finally {
+          if (vivo) setLoading(false);
+        }
         return;
       }
       try {
@@ -59,6 +69,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUser(await api<Me>("/api/auth/me"));
   }, [qc]);
 
+  const entrarConInvitacion = useCallback(async (token: string, password: string) => {
+    const t = await api<Tokens>("/api/auth/aceptar-invitacion", {
+      method: "POST",
+      body: { token, password },
+      auth: false,
+    });
+    setTokens(t.access_token, t.refresh_token);
+    qc.clear();
+    setUser(await api<Me>("/api/auth/me"));
+  }, [qc]);
+
   const logout = useCallback(() => {
     clearTokens();
     setUser(null);
@@ -66,7 +87,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [qc]);
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, entrarConInvitacion, logout }}>
       {children}
     </AuthContext.Provider>
   );

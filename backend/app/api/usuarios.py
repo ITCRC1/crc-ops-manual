@@ -3,18 +3,21 @@ y alta. El alta la realiza sólo el super_admin. La edición completa de roles/e
 queda para una iteración posterior."""
 
 import uuid
+from datetime import UTC, datetime, timedelta
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
-from sqlalchemy import delete, func, select
+from sqlalchemy import delete, func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import UsuarioActual, get_current_user, require_rol
 from app.core.config import get_settings
 from app.core.db import get_db
-from app.core.seguridad import hash_password
+from app.core.seguridad import hash_password, hash_token_invitacion, nuevo_token_invitacion
 from app.models.base import RolUsuario
 from app.models.config import Configuracion
+from app.models.invitacion import InvitacionAcceso
 from app.models.usuarios import RolUsuarioAsignado, Usuario
+from app.schemas.auth import InvitacionCreada
 from app.schemas.usuarios import RolAsignarIn, UsuarioActualizar, UsuarioCrear, UsuarioListItem
 from app.services.auditoria import auditar
 
@@ -86,12 +89,17 @@ async def crear_usuario(
     _: UsuarioActual = Depends(require_rol(RolUsuario.super_admin)),
 ) -> UsuarioListItem:
     existe = (
-        await db.execute(select(func.count()).select_from(Usuario).where(Usuario.email == datos.email))
+        await db.execute(
+            select(func.count()).select_from(Usuario)
+            .where(func.lower(Usuario.email) == datos.email.strip().lower())
+        )
     ).scalar_one()
     if existe:
         raise HTTPException(status_code=409, detail="Ya existe un usuario con ese correo.")
     u = Usuario(
-        nombre=datos.nombre, email=datos.email, password_hash=hash_password(datos.password),
+        nombre=datos.nombre, email=datos.email,
+        # Sin contraseña: hash inusable; el usuario la define con su link de acceso.
+        password_hash=hash_password(datos.password or "inv-" + uuid.uuid4().hex),
         nivel_jerarquico=datos.nivel_jerarquico, activo=True,
     )
     db.add(u)
@@ -184,3 +192,35 @@ async def actualizar_usuario(
         id=u.id, nombre=u.nombre, email=u.email, nivel_jerarquico=u.nivel_jerarquico,
         activo=u.activo, roles=roles.get(u.id, []),
     )
+
+
+@router.post("/{usuario_id}/invitacion", response_model=InvitacionCreada)
+async def generar_invitacion(
+    usuario_id: uuid.UUID,
+    request: Request,
+    db: AsyncSession = Depends(get_db),
+    actual: UsuarioActual = Depends(require_rol(RolUsuario.super_admin)),
+) -> InvitacionCreada:
+    """Genera un link de acceso de un solo uso para que el usuario defina (o restablezca) su
+    contraseña. Anula los links anteriores sin usar del mismo usuario. El token en claro se
+    devuelve solo acá: en la base queda únicamente su hash."""
+    u = (await db.execute(select(Usuario).where(Usuario.id == usuario_id))).scalar_one_or_none()
+    if not u:
+        raise HTTPException(status_code=404, detail="Usuario no encontrado")
+    if not u.activo:
+        raise HTTPException(status_code=409, detail="El usuario está inactivo; activalo primero.")
+    ahora = datetime.now(UTC)
+    await db.execute(
+        update(InvitacionAcceso)
+        .where(InvitacionAcceso.usuario_id == u.id, InvitacionAcceso.usada_en.is_(None))
+        .values(expira_en=ahora)
+    )
+    token = nuevo_token_invitacion()
+    expira = ahora + timedelta(days=settings.invitacion_vigencia_dias)
+    db.add(InvitacionAcceso(
+        usuario_id=u.id, token_hash=hash_token_invitacion(token),
+        expira_en=expira, creada_por=actual.id,
+    ))
+    auditar(db, actual.id, "usuario", u.id, "generar_invitacion", None, request.client.host)
+    await db.commit()
+    return InvitacionCreada(token=token, expira_en=expira)

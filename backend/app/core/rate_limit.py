@@ -36,3 +36,7 @@ class RateLimiter:
 # Login: 10 intentos / 5 min por IP. Firma: 20 / 5 min por IP.
 limite_login = RateLimiter(10, 300, "inicio de sesión")
 limite_firma = RateLimiter(20, 300, "firma")
+# Invitación: 120 consultas/aceptaciones / 5 min por IP. Holgado a propósito: detrás del proxy
+# del frontend todos los usuarios comparten IP, y el token es de 256 bits (no se adivina); esto
+# solo frena el abuso del endpoint público.
+limite_invitacion = RateLimiter(120, 300, "uso del link de acceso")

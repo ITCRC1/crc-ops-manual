@@ -1,5 +1,7 @@
 """Seguridad: hashing de contraseñas (Argon2) y tokens JWT access+refresh (§4)."""
 
+import hashlib
+import secrets
 from datetime import UTC, datetime, timedelta
 
 from argon2 import PasswordHasher
@@ -21,6 +23,17 @@ def verificar_password(password: str, password_hash: str) -> bool:
         return _ph.verify(password_hash, password)
     except VerifyMismatchError:
         return False
+
+
+def nuevo_token_invitacion() -> str:
+    """Token aleatorio (256 bits) para un link de acceso. Va en claro solo en el link."""
+    return secrets.token_urlsafe(32)
+
+
+def hash_token_invitacion(token: str) -> str:
+    """SHA-256 del token: es lo único que se persiste. Al ser aleatorio de alta entropía no
+    necesita sal ni un hash lento."""
+    return hashlib.sha256(token.encode()).hexdigest()
 
 
 def _crear_token(sub: str, tipo: str, expira: timedelta, extra: dict | None = None) -> str:

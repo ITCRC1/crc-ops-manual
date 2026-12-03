@@ -14,6 +14,7 @@ from app.models.catalogos import (
     Sistema,
 )
 from app.models.config import Configuracion, MarcoInstitucional
+from app.models.invitacion import InvitacionAcceso
 from app.models.propiedad import (
     PropiedadPuesto,
     PropiedadPuestoOcupante,
@@ -53,6 +54,7 @@ __all__ = [
     "DocumentoControlado",
     "FirmaElectronica",
     "FirmanteSop",
+    "InvitacionAcceso",
     "MarcoInstitucional",
     "Propiedad",
     "PropiedadDepartamento",

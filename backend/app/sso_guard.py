@@ -11,6 +11,14 @@ PORTAL_LOGIN = f"{BASE}/login"
 COOKIE_NAME = "crc_sso"
 PUBLIC_PREFIXES = ("/api/salud", "/docs", "/redoc", "/openapi.json")
 
+def _login_propio_activo() -> bool:
+    """Solo con AUTH_HABILITADA=true: en `false` toda petición sin SSO se resuelve como el
+    usuario por defecto, así que ahí el guardia del portal es la ÚNICA puerta y no se abre."""
+    from app.core.config import get_settings
+
+    return get_settings().auth_habilitada
+
+
 def _b64url_decode(s: str) -> bytes:
     return base64.urlsafe_b64decode(s + "=" * (-len(s) % 4))
 
@@ -39,6 +47,11 @@ class SsoGuardMiddleware(BaseHTTPMiddleware):
         if any(path.startswith(pre) for pre in PUBLIC_PREFIXES):
             return await call_next(request)
         claims = verify_sso_token(request.cookies.get(COOKIE_NAME))
+        if claims is None and _login_propio_activo():
+            # Acceso propio de Ops (correo + contraseña definida por link de invitación): sin
+            # cookie del portal la petición sigue y `get_current_user` exige el Bearer interno.
+            # La cookie SSO, si viene y es válida, sigue funcionando igual que antes.
+            return await call_next(request)
         if claims is None:
             if "text/html" in request.headers.get("accept", ""):
                 if request.query_params.get("_sso") == "1":

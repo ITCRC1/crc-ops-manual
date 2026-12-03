@@ -16,7 +16,8 @@ class RolAsignarIn(BaseModel):
 class UsuarioCrear(BaseModel):
     nombre: str = Field(min_length=1)
     email: EmailStr
-    password: str = Field(min_length=8)
+    # Opcional: sin contraseña el usuario entra con su link de acceso y la define ahí.
+    password: str | None = Field(None, min_length=8)
     nivel_jerarquico: int = Field(4, ge=1, le=4)
     roles: list[RolAsignarIn] = []
 
