@@ -3925,7 +3925,7 @@
   "categoria": "director",
   "nivel_jerarquico": 2,
   "departamento": null,
-  "reporta_a": "JD-004 — DIRECTOR DE OPERACIONES (Operations Director)",
+  "reporta_a": "JD-001 — GENERAL MANAGER (Director General)",
   "proposito": "El Gerente de Operaciones es responsable de la ejecución diaria integral de la operación del hotel, asegurando que todos los recursos humanos, logísticos y físicos estén correctamente coordinados para cumplir con los estándares de servicio, seguridad y eficiencia definidos por la Dirección.",
   "responsabilidades": [
    "Ejecución Operativa Diaria",
@@ -4009,7 +4009,7 @@
      "debe_consultar": ""
     },
     {
-     "debe_escalar": "Escalar al Director de Operaciones / Dirección",
+     "debe_escalar": "Escalar al Director General",
      "puede_aprobar": "No",
      "tipo_decision": "Situaciones críticas",
      "debe_consultar": ""
@@ -4021,9 +4021,9 @@
      "debe_consultar": "Pendiente de confirmar"
     }
    ],
-   "reporta_a": "JD-004 — Director de Operaciones",
+   "reporta_a": "JD-001 — Director General (General Manager)",
    "supervisa": [
-    "Todos los departamentos operativos bajo su alcance (no enumerados en el JD original) — pendiente de confirmar la lista específica de departamentos y puestos supervisados"
+    "Gerente Residente"
    ],
    "departamento": "Operaciones (departamento no especificado en el JD original; ver pendiente_confirmar)",
    "perfil_exito": "Profesional con fuerte liderazgo operativo y visión de conjunto, capaz de orquestar la operación diaria de múltiples departamentos, anticipar y resolver desviaciones en campo, y sostener los estándares de servicio, seguridad y eficiencia; con criterio para decidir de inmediato en guest recovery y disciplina para escalar solo lo crítico.",
@@ -4101,6 +4101,15 @@
      "aprobado_por": "Pendiente de confirmar",
      "revisado_por": "Pendiente de confirmar",
      "preparado_por": "Reformateo JD SMART (IA) — validar",
+     "proxima_revision": "Pendiente de confirmar"
+    },
+    {
+     "fecha": "2026-12-03",
+     "cambios": "Línea de mando definida por el Finance Controller: personal de línea → supervisor → Gerente Residente → Gerente de Operaciones → Director General. El puesto reporta al Director General y le reporta el Gerente Residente.",
+     "version": "V1.1",
+     "aprobado_por": "Pendiente de confirmar",
+     "revisado_por": "Pendiente de confirmar",
+     "preparado_por": "Finanzas / Contraloría, con apoyo de IA",
      "proxima_revision": "Pendiente de confirmar"
     }
    ],
@@ -4260,7 +4269,6 @@
    "pendiente_confirmar": [
     "Nombre de la empresa/propiedad: el JD original no la menciona; se usa \"la organización\".",
     "Departamento del puesto: el campo 'depto' viene vacío (null) en el JD original.",
-    "Título exacto del puesto al que reporta (código JD-028); se infiere \"Director de Operaciones\" del campo nivel_autoridad.",
     "Lista específica de departamentos y puestos supervisados ('todos los departamentos bajo su alcance' no está detallado).",
     "Límites monetarios de autoridad (montos máximos de gasto y de decisiones de recovery).",
     "Experiencia previa y formación académica requeridas.",
@@ -4275,7 +4283,7 @@
     {
      "motivo": "Reporte, escalamiento de situaciones críticas y lineamientos de Dirección",
      "frecuencia": "Diaria / por evento",
-     "area_puesto": "Director de Operaciones (JD-028)"
+     "area_puesto": "Director General (JD-001, superior directo)"
     },
     {
      "motivo": "Sincronización de llegadas, salidas y check-in/check-out",
@@ -4301,6 +4309,11 @@
      "motivo": "Asignación de botes/vehículos y programación de traslados desde/hacia Sierpe",
      "frecuencia": "Diaria",
      "area_puesto": "Transporte"
+    },
+    {
+     "motivo": "Dirección de la operación del hotel; el Gerente Residente le reporta",
+     "frecuencia": "Diaria / Semanal",
+     "area_puesto": "Gerente Residente (JD-028)"
     }
    ],
    "competencias_tecnicas": [
@@ -4421,7 +4434,7 @@
    ]
   },
   "creado_en": "2026-07-04T23:25:29.851622+00:00",
-  "actualizado_en": "2026-12-03T18:24:11.650322+00:00"
+  "actualizado_en": "2026-12-03T19:56:52.828290+00:00"
  },
  {
   "id": "39cd4856-5951-4e1c-8a33-a51ae3b8eb9c",
