@@ -18,6 +18,7 @@ const TANDA: { codigo: string; colaborador: string }[] = [
   { codigo: "JD-021", colaborador: "Karina Segura" },
   { codigo: "JD-010", colaborador: "Adriana Castro" },
   { codigo: "JD-099", colaborador: "Luis Aguilar" },
+  { codigo: "JD-020", colaborador: "—" },
   { codigo: "JD-023", colaborador: "Wilmer Espinoza" },
   { codigo: "JD-057", colaborador: "Carlos Zúñiga" },
   { codigo: "JD-022", colaborador: "Isidro Abarca y Benjamín Quirós" },
