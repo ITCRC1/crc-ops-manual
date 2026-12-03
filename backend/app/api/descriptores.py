@@ -221,7 +221,13 @@ async def _documento(db: AsyncSession, desc_id: uuid.UUID, actual: UsuarioActual
     jefe = (
         await db.execute(select(DescriptorPuestoMaster).where(DescriptorPuestoMaster.id == d.reporta_a_id))
     ).scalar_one_or_none() if d.reporta_a_id else None
+    # Segundo nivel de aprobación: el jefe del jefe inmediato (p. ej. para un supervisor que
+    # reporta al Gerente Residente, el Gerente de Operaciones).
+    superior = (
+        await db.execute(select(DescriptorPuestoMaster).where(DescriptorPuestoMaster.id == jefe.reporta_a_id))
+    ).scalar_one_or_none() if jefe and jefe.reporta_a_id else None
     meta = {
+        "superior_titulo": superior.titulo if superior else None,
         "codigo": d.codigo, "titulo": d.titulo, "estado": d.estado.value, "version": d.version_actual,
         "departamento": depto.nombre if depto else None,
         "reporta_a": f"{jefe.codigo} — {jefe.titulo}" if jefe else None,

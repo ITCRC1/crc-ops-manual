@@ -9,6 +9,7 @@ flujo de firma). Si el descriptor no está firmado, lleva un aviso de BORRADOR.
 """
 
 import io
+import re
 from datetime import datetime
 from xml.sax.saxutils import escape as _esc
 
@@ -173,8 +174,23 @@ def construir_bloques(d: dict, meta: dict) -> list[tuple]:
     return B
 
 
+def _puesto(titulo: str | None) -> str | None:
+    """'GERENTE DE OPERACIONES (Operations Manager)' -> 'Gerente de Operaciones'."""
+    if not titulo:
+        return None
+    t = re.sub(r"\s*\(.*?\)\s*$", "", titulo).strip()
+    if t.isupper():
+        menores = {"de", "del", "la", "el", "y", "a", "en"}
+        t = " ".join(w if w.startswith("(") else (w.lower() if i and w.lower() in menores else w.capitalize())
+                     for i, w in enumerate(t.lower().split()))
+    return t
+
+
 def _roles_descriptor(meta: dict) -> list[str]:
-    return ["Colaborador que ocupa el puesto", f"Jefe inmediato ({meta.get('jefe_titulo') or 'por definir'})", "Recursos Humanos"]
+    roles = ["Colaborador que ocupa el puesto", f"Jefe inmediato ({_puesto(meta.get('jefe_titulo')) or 'por definir'})"]
+    if meta.get("superior_titulo"):
+        roles.append(f"Aprobación superior ({_puesto(meta['superior_titulo'])})")
+    return roles + ["Recursos Humanos"]
 
 
 def _pie(meta: dict) -> str:
