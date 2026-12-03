@@ -190,7 +190,7 @@ def _roles_descriptor(meta: dict) -> list[str]:
     roles = ["Colaborador que ocupa el puesto", f"Jefe inmediato ({_puesto(meta.get('jefe_titulo')) or 'por definir'})"]
     if meta.get("superior_titulo"):
         roles.append(f"Aprobación superior ({_puesto(meta['superior_titulo'])})")
-    return roles + ["Recursos Humanos"]
+    return roles + ["Recursos Humanos", "Contraloría"]
 
 
 def _pie(meta: dict) -> str:
